@@ -128,9 +128,12 @@ export const decimals: Topic<P> = {
     return Math.max(l.length, r.length) > 2 ? 'three places' : 'one and two places';
   },
   text: p => `${p.left} or ${p.right}`,
-  parse(s) {
+  /** Accepts a side, "same" or "=", or the bigger number copied out exactly as printed. */
+  parse(s, p) {
     const t = s.trim().toLowerCase();
-    return t === 'left' || t === 'right' || t === 'same' ? pick(t) : null;
+    if (t === 'left' || t === p.left) return pick('left');
+    if (t === 'right' || t === p.right) return pick('right');
+    return t === 'same' || t === '=' || t === 'equal' ? pick('same') : null;
   },
   sameAnswer,
   answerText: (a, p) => (a.kind === 'pick' ? sayPick(p, a.pick) : ''),

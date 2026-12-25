@@ -14,6 +14,7 @@ export function getTopic(id: TopicId): AnyTopic {
 export * from './types';
 export * from './model';
 export * from './lessons';
+export * from './classroom';
 export * from './random';
 export * from './students';
 export { answerKey, sameAnswer } from './answers';

@@ -96,7 +96,7 @@ const misrules: Rule<P>[] = [
   rule('smaller-from-larger', {
     name: 'Takes the smaller digit from the larger one in every column',
     says: 'In each column, take the small digit away from the big digit.',
-    tempting: '"You can\'t take a big number from a small one" is something many of us were told. Swapping the digits seems to solve it.',
+    tempting: 'If "you can\'t take a big number from a small one", swapping the digits looks like the way to make it work.',
     teach: 'Use place-value blocks for 52 − 18. Ask which number is being taken from which, and keep the top number as the only thing that can be broken up.',
   }),
   rule('no-payback', {
