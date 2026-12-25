@@ -108,7 +108,7 @@ function Curve() {
   const [at, setAt] = useState<number | null>(null);
   const rows = data.curve;
   const narrow = useNarrow();
-  const W = narrow ? 370 : 640, H = narrow ? 270 : 300, L = narrow ? 46 : 52, R = narrow ? 14 : 104, T = 16, B = 46, lo = 0.5;
+  const W = narrow ? 370 : 640, H = narrow ? 270 : 300, L = narrow ? 46 : 52, R = narrow ? 14 : 124, T = 16, B = 46, lo = 0.5;
   const x = (i: number) => L + (i / (rows.length - 1)) * (W - L - R);
   const y = (v: number) => T + ((1 - v) / (1 - lo)) * (H - T - B);
   const path = (k: 'adaptive' | 'random') => rows.map((r, i) => `${i ? 'L' : 'M'}${x(i)} ${y(r[k])}`).join('');

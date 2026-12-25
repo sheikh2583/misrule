@@ -8,6 +8,10 @@ A student who writes 1/2 + 1/3 = 2/5 has not guessed. They added the tops and ad
 
 Misrule works out which rule a student's answers follow, asks the question that best separates the remaining explanations, and then shows the student a case where their own rule cannot be true. For 1/2 + 1/2 the same rule gives 2/4, so adding a half gained nothing.
 
+![A student's own rule says 100 − 99 = 199, shown as bars where taking 99 away leaves more than the start](docs/screenshots/4-contradiction.png)
+
+![Playing a student with a faulty rule while the app's belief in each rule changes](docs/screenshots/2-play-a-part.png)
+
 It has **not been tested with real students yet**. The results below come from simulated students.
 
 ## What you can do with it
