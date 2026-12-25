@@ -55,7 +55,7 @@ const misrules: Rule<P>[] = [
   {
     id: 'tops-unchanged',
     name: 'Multiplies the bottoms but leaves the tops alone',
-    says: 'Multiply the bottoms to make them match, then add the tops.',
+    says: 'Multiply the bottoms to make them match, then add the tops as they are.',
     tempting: 'Half of the real method is there. The bottoms are made the same, but the tops are never adjusted to go with them.',
     teach: 'Practise equivalent fractions on their own first. Ask whether 1/2 and 1/6 are the same amount, since that is the swap this rule makes.',
     applies: differ,

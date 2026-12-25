@@ -46,15 +46,15 @@ export function Home() {
 
       <div className="desk">
         <section className="desk-sum" aria-label="Question">
-          <AnswerBox key={`${topic.text(problem)}${boxKey}`} topic={topic} problem={problem} onAnswer={setAnswer} start={answer.kind === 'num' ? answer.shown : ''} />
-          <p className="hint">Answers to try</p>
+          <AnswerBox key={`${topic.text(problem)}${boxKey}`} topic={topic} problem={problem} onAnswer={setAnswer} start={answer.kind === 'num' ? answer.shown : ''} chosen={answer.kind === 'pick' ? answer.pick : undefined} />
+          {topicId !== 'decimals' && <><p className="hint">Answers to try</p>
           <div className="chips">
             {splits.map(s => (
               <button key={answerKey(s.answer)} className="chip" aria-pressed={answerKey(s.answer) === answerKey(answer)} onClick={() => { setAnswer(s.answer); setBoxKey(k => k + 1); }}>
                 <Maths>{topic.answerText(s.answer, problem)}</Maths>
               </button>
             ))}
-          </div>
+          </div></>}
           <button className="link" onClick={() => show(topicId, (index + 1) % OPENERS[topicId].length)}>Change the question</button>
         </section>
 

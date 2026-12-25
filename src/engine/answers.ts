@@ -17,8 +17,8 @@ export function carryOut<P extends Problem>(correct: Rule<P>, rule: Rule<P>, p: 
 }
 
 /**
- * Reads a typed number. A decimal such as 7.67 is matched to 23/3 when that is what the correct
- * method or one of the rules gives, because students often write a rounded decimal.
+ * Reads a typed number. An exact answer from the correct method or a rule always wins. Failing that, a
+ * decimal such as 7.67 is matched to 23/3, because students often write a rounded decimal.
  */
 export function readNumber<P extends Problem>(text: string, p: P, rules: () => Rule<P>[]): Answer | null {
   const got = parseRat(text);
@@ -26,10 +26,10 @@ export function readNumber<P extends Problem>(text: string, p: P, rules: () => R
   const shown = text.trim().replace(/-/g, '−');
   if (got.places !== undefined && got.places >= 1) {
     const all = rules();
-    for (const r of all) {
-      const w = carryOut(all[0], r, p);
-      if (w?.answer.kind === 'num' && w.answer.value.d > 1 && roundsTo(w.answer.value, got.value, got.places)) return num(w.answer.value, shown);
-    }
+    const values = all.flatMap(r => { const w = carryOut(all[0], r, p); return w?.answer.kind === 'num' ? [w.answer.value] : []; });
+    const { value, places } = got;
+    const near = values.some(v => eq(v, value)) ? undefined : values.find(v => v.d > 1 && roundsTo(v, value, places));
+    if (near) return num(near, shown);
   }
   return num(got.value, shown);
 }

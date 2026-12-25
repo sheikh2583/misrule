@@ -30,13 +30,29 @@ Every misrule is a small program that produces the answer *and the working* a st
 4. **Naming a rule.** It needs at least 90% belief, four questions, three wrong answers that match the rule, and a rule that explains at least three quarters of the wrong answers. Otherwise it says it cannot tell.
 5. **Contradiction.** It searches for the problem where that rule's answer is most plainly impossible and draws it.
 
-There is no AI model, account, server or tracking. Answers stay in the browser. After the first visit it also opens without a connection.
+There is no AI model, account, server or tracking. Answers stay in the browser. After one full visit it also opens without a connection.
 
 ## Results on simulated students
 
-Each simulated student follows one rule and sometimes makes a near-miss slip.
+Each simulated student follows one of the app's own rules and sometimes makes a near-miss slip. This tests the method, not how real students think.
 
-RESULTS
+| Simulated students who hold a misrule | Slip on 1 answer in 10 | Slip on 3 in 10 |
+|---|---|---|
+| Right rule named | 93.5% | 58.6% |
+| Said "I cannot tell" | 6.1% | 39.6% |
+| Wrong rule named | 0.1% | 0.9% |
+| Wrongly called secure | 0.3% | 1.0% |
+| Questions asked, on average | 4.7 | 6.1 |
+
+- **Choosing the question matters.** After three questions the best guess is right 96.1% of the time when the app chooses them, and 81.7% when they are drawn at random. After eight the gap is smaller: 99.7% and 94.9%.
+- **False alarms.** None of 1,000 simulated students who use the correct method and slip on 1 answer in 10 was given a misrule. At 3 slips in 10 it was 0.7%.
+- **The printed worksheet is weaker** than the live check. It found the rule for 72.9% (negative numbers) to 93.2% (fractions) of students.
+
+Where it struggles:
+
+- **A rule the app has never met.** Each misrule was removed in turn, and students who hold it were tested. The app rightly said "I cannot tell" 73.5% of the time, but named a different rule 12.4% of the time and called the student secure 14.1% of the time. The worst cases are in decimals, where there are only three possible answers.
+- **Students who waver.** When students used their misrule only 7 times in 10, it was found 69.8% of the time, and 12.4% were wrongly called secure. At 5 times in 10 it was found 34.8% of the time.
+- **Students with no single rule.** Given a different wrong rule for every question, the app should name nothing. It named one for 8.1% (subtraction) to 31.3% (negative numbers) of them.
 
 Full tables: [docs/evaluation.md](docs/evaluation.md). They come from `npm run eval` with a fixed seed.
 

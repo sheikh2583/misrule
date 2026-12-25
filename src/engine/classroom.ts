@@ -8,6 +8,23 @@ export interface Cell { raw: string; response: Response | null; state: 'blank' |
 export interface Pupil { name: string; cells: Cell[]; verdict: Verdict }
 export interface ClassResult { pupils: Pupil[]; problems: string[] }
 
+/** Splits one row, keeping "quoted, cells" whole as spreadsheets write them. */
+function splitRow(line: string, by: string): string[] {
+  const cells = [''];
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"' && quoted && line[i + 1] === '"') { cells[cells.length - 1] += c; i++; }
+    else if (c === '"' && (quoted || !cells[cells.length - 1].trim())) quoted = !quoted;
+    else if (c === by && !quoted) cells.push('');
+    else cells[cells.length - 1] += c;
+  }
+  return cells.map(s => s.trim());
+}
+
+/** A spreadsheet turns 0.50 into 0.5, so on "0.5 or 0.50" a pasted 0.5 could mean either one. */
+const mayHaveLostZero = (p: Problem, raw: string) => p.topic === 'decimals' && Number(p.left) === Number(p.right) && Number(raw) === Number(p.left) && !/\.\d*0$/.test(raw);
+
 /** Reads rows of "name, answer, answer, ..." from a spreadsheet paste or typed text. */
 export function readClass(t: AnyTopic, text: string): ClassResult {
   const sheet = chooseWorksheet(t) as Problem[];
@@ -15,16 +32,17 @@ export function readClass(t: AnyTopic, text: string): ClassResult {
   const problems: string[] = [];
   for (const line of text.split(/\r?\n/)) {
     if (!line.trim()) continue;
-    const parts = line.split(line.includes('\t') ? '\t' : line.includes(';') ? ';' : ',').map(s => s.trim());
+    const pasted = line.includes('\t');
+    const parts = splitRow(line, pasted ? '\t' : line.includes(';') ? ';' : ',');
     // A heading row from a spreadsheet.
-    if (/^(name|student|pupil)s?$/i.test(parts[0])) continue;
+    if (/^((student|pupil|full|first|child)('?s)? ?)?names?$|^(student|pupil)s?$/i.test(parts[0]) || /^(q|question) ?1$/i.test(parts[1] ?? '')) continue;
     const name = parts[0] || `Row ${pupils.length + 1}`;
     if (parts.length === 1) { problems.push(`${name}: no answers found. Put a comma or tab between the name and each answer.`); continue; }
     if (parts.length > sheet.length + 1 && parts.slice(sheet.length + 1).some(Boolean)) problems.push(`${name}: ${parts.length - 1} answers for ${sheet.length} questions. The extra ones were ignored.`);
     const cells: Cell[] = sheet.map((problem, i) => {
       const raw = parts[i + 1] ?? '';
       if (!raw) return { raw, response: null, state: 'blank' };
-      const answer = t.parse(raw, problem);
+      const answer = pasted && mayHaveLostZero(problem, raw) ? null : t.parse(raw, problem);
       return answer ? { raw, response: { problem, answer }, state: 'other' } : { raw, response: null, state: 'unreadable' };
     });
     const bad = cells.map((c, i) => (c.state === 'unreadable' ? `question ${i + 1} (“${c.raw}”)` : '')).filter(Boolean);

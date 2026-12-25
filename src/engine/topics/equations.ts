@@ -22,7 +22,7 @@ const misrules: Rule<P>[] = [
   {
     id: 'same-sign-move',
     name: 'Moves the number across without changing its sign',
-    says: 'Move the number to the other side.',
+    says: 'Move the number to the other side just as it is.',
     tempting: '"Move it to the other side" is how the step is often said out loud. The change of sign is easy to lose.',
     teach: 'Stop saying "move it across". Use a balance and say what is done to both sides, writing it under each side every time.',
     applies: () => true,
@@ -31,7 +31,7 @@ const misrules: Rule<P>[] = [
   {
     id: 'subtract-the-times',
     name: 'Subtracts the number in front of x instead of dividing by it',
-    says: 'Take the 4 off, then take the 3 off.',
+    says: 'Take off the plain number, then take off the number in front of x.',
     tempting: '3x does not show a times sign. If the last step was undone by subtracting, this one looks the same.',
     teach: 'Write 3x as x + x + x, then as 3 × x, before solving. Ask what one x is worth when three of them make 15.',
     applies: () => true,
@@ -40,7 +40,7 @@ const misrules: Rule<P>[] = [
   {
     id: 'join-unlike',
     name: 'Joins the x term and the number together',
-    says: '3x + 4 is 7x.',
+    says: 'Join the x term and the number, so 3x + 4 is 7x.',
     tempting: 'An answer with a plus sign in it does not look finished, so the sum gets completed.',
     teach: 'Put numbers in for x: is 3x + 4 the same as 7x when x is 2? Then sort terms into "some x" and "just a number".',
     applies: () => true,
@@ -49,7 +49,7 @@ const misrules: Rule<P>[] = [
   {
     id: 'divide-one-side-part',
     name: 'Divides only part of the equation',
-    says: 'Divide by 3 first, then deal with the 4.',
+    says: 'Divide the x term and the other side. The plain number stays as it is.',
     tempting: 'Dividing first is allowed, but then everything has to be divided. Here the plain number is left out.',
     teach: 'Compare the two orders side by side. When dividing first, share out every term and check by putting the answer back in.',
     applies: () => true,

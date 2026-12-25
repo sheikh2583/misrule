@@ -41,8 +41,8 @@ export function parseRat(text: string): { value: Rat; places?: number } | null {
   return { value: rat(s * (+(m[8] || 0) * scale + +m[9]), scale), places: m[9].length };
 }
 
-/** True when `exact` rounds to the decimal the student typed. */
+/** True when `exact` rounds to the decimal the student typed, with halves rounded up in size. */
 export function roundsTo(exact: Rat, typed: Rat, places: number): boolean {
-  const gap = abs(sub(exact, typed));
-  return cmp(gap, rat(1, 2 * 10 ** places)) <= 0;
+  const half = rat(1, 2 * 10 ** places), gap = sub(abs(typed), abs(exact));
+  return exact.n * typed.n >= 0 && cmp(gap, half) <= 0 && cmp(gap, sub(rat(0), half)) > 0;
 }

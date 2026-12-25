@@ -27,7 +27,7 @@ export function ClassPage() {
       <div className="screen">
         <h1>Check a whole class</h1>
         <p className="lead">Everyone answers the same short worksheet. Paste in the answers and the class is sorted by the rule behind the mistakes, not by score.</p>
-        <TopicPicker value={topicId} onChange={id => { setTopicId(id); setText(''); setSample(false); }} />
+        <TopicPicker value={topicId} onChange={id => { setTopicId(id); if (sample) { setText(''); setSample(false); } }} />
 
         <h2>Print the worksheet</h2>
         <p>{sheet.length} questions, chosen so that each faulty rule leaves a different trail of answers.</p>
@@ -43,7 +43,7 @@ export function ClassPage() {
         </details>
 
         <h2>Add the answers</h2>
-        <p id="paste-help">One student on each line: a name, then {sheet.length} answers in order, with commas or tabs between them. Copying from a spreadsheet works.{topicId === 'decimals' && ' Write the bigger number, or “same”.'} Leave a gap for a blank.</p>
+        <p id="paste-help">One student on each line: a name, then {sheet.length} answers in order, with commas or tabs between them. Copying from a spreadsheet works.{topicId === 'decimals' && ' Write the bigger number, or “same”.'} Leave a gap for a blank.{topicId === 'fractions' && ' In a spreadsheet, format the cells as text first, or 1/2 may turn into a date.'}{topicId === 'decimals' && ' In a spreadsheet, format the cells as text first, or 0.50 will turn into 0.5. You can also write “left” or “right”.'}</p>
         <textarea aria-label="Class answers" aria-describedby="paste-help" spellCheck={false} rows={6} value={text} placeholder={sampleClass(topic).split('\n').slice(0, 2).join('\n')} onChange={e => { setText(e.target.value); setSample(false); }} />
         <div className="row">
           <button className="button plain" onClick={() => { setText(sampleClass(topic)); setSample(true); setTimeout(() => results.current?.focus(), 50); }}>Use a made-up class</button>
@@ -64,7 +64,7 @@ export function ClassPage() {
                   <h3>{rule ? rule.name : g.kind === 'secure' ? 'Method looks secure' : 'No single rule found'} <span className="count">{g.pupils.length} {g.pupils.length === 1 ? 'student' : 'students'}</span></h3>
                   <p className="names">{g.pupils.map(p => p.name).join(', ')}</p>
                   {rule && <blockquote>{rule.says}</blockquote>}
-                  <p>{rule ? <><strong>What to teach.</strong> {rule.teach}</> : g.kind === 'secure' ? 'Ready to move on. Any wrong answers look like slips.' : 'Ask each of these students to talk through one question. Their mistakes may be slips, a mix of methods, or a rule that is not on the list.'}</p>
+                  <p>{rule ? <><strong>What to teach.</strong> {rule.teach}</> : g.kind === 'secure' ? 'Ready to move on. Any wrong answers look like slips.' : 'Ask each of these students to talk through one question. Their mistakes may be slips, a mix of methods, or a rule that is not on the list. Students who left most questions blank are here too.'}</p>
                 </article>
               );
             })}

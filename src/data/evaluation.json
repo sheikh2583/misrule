@@ -1,6 +1,6 @@
 {
  "about": "Simulated students only. No real students took part.",
- "seed": 20261225,
+ "seed": 20261226,
  "runsPerGroup": 200,
  "settings": {
   "slip": 0.1,
@@ -11,7 +11,8 @@
   "minShare": 0.75,
   "minMatches": 3,
   "minNaming": 4,
-  "minQuestions": 5
+  "minQuestions": 5,
+  "minRight": 0.75
  },
  "typicalSlip": 0.1,
  "students": 62000,
@@ -56,7 +57,7 @@
     "wrongRule": 0,
     "unclear": 0,
     "secure": 0,
-    "questions": 4.06,
+    "questions": 4.05,
     "interval": {
      "low": 0.9993,
      "high": 1
@@ -64,14 +65,14 @@
    },
    "random": {
     "runs": 5200,
-    "right": 0.6998,
+    "right": 0.6912,
     "wrongRule": 0,
-    "unclear": 0.3002,
+    "unclear": 0.3088,
     "secure": 0,
-    "questions": 6.38,
+    "questions": 6.35,
     "interval": {
-     "low": 0.6872,
-     "high": 0.7121
+     "low": 0.6785,
+     "high": 0.7036
     }
    },
    "falseAlarm": {
@@ -91,38 +92,38 @@
    "slip": 0.05,
    "adaptive": {
     "runs": 5200,
-    "right": 0.9798,
-    "wrongRule": 0.0002,
-    "unclear": 0.0196,
-    "secure": 0.0004,
-    "questions": 4.32,
+    "right": 0.981,
+    "wrongRule": 0.0006,
+    "unclear": 0.0173,
+    "secure": 0.0012,
+    "questions": 4.31,
     "interval": {
-     "low": 0.9756,
-     "high": 0.9833
+     "low": 0.9769,
+     "high": 0.9843
     }
    },
    "random": {
     "runs": 5200,
-    "right": 0.6694,
-    "wrongRule": 0.0027,
-    "unclear": 0.3248,
-    "secure": 0.0031,
-    "questions": 6.48,
+    "right": 0.6712,
+    "wrongRule": 0.0012,
+    "unclear": 0.3254,
+    "secure": 0.0023,
+    "questions": 6.5,
     "interval": {
-     "low": 0.6565,
-     "high": 0.6821
+     "low": 0.6583,
+     "high": 0.6838
     }
    },
    "falseAlarm": {
     "runs": 1000,
-    "right": 0.995,
+    "right": 0.996,
     "wrongRule": 0,
-    "unclear": 0.005,
-    "secure": 0.995,
-    "questions": 5.04,
+    "unclear": 0.004,
+    "secure": 0.996,
+    "questions": 5.06,
     "interval": {
-     "low": 0.9883,
-     "high": 0.9979
+     "low": 0.9898,
+     "high": 0.9984
     }
    }
   },
@@ -131,9 +132,9 @@
    "adaptive": {
     "runs": 5200,
     "right": 0.9348,
-    "wrongRule": 0.0012,
-    "unclear": 0.0615,
-    "secure": 0.0025,
+    "wrongRule": 0.0013,
+    "unclear": 0.061,
+    "secure": 0.0029,
     "questions": 4.65,
     "interval": {
      "low": 0.9278,
@@ -142,26 +143,26 @@
    },
    "random": {
     "runs": 5200,
-    "right": 0.6181,
-    "wrongRule": 0.0029,
-    "unclear": 0.3742,
-    "secure": 0.0048,
-    "questions": 6.65,
+    "right": 0.6225,
+    "wrongRule": 0.0048,
+    "unclear": 0.3673,
+    "secure": 0.0054,
+    "questions": 6.66,
     "interval": {
-     "low": 0.6048,
-     "high": 0.6312
+     "low": 0.6092,
+     "high": 0.6356
     }
    },
    "falseAlarm": {
     "runs": 1000,
-    "right": 0.976,
-    "wrongRule": 0.001,
-    "unclear": 0.023,
-    "secure": 0.976,
-    "questions": 5.19,
+    "right": 0.974,
+    "wrongRule": 0,
+    "unclear": 0.026,
+    "secure": 0.974,
+    "questions": 5.24,
     "interval": {
-     "low": 0.9645,
-     "high": 0.9838
+     "low": 0.9622,
+     "high": 0.9822
     }
    }
   },
@@ -169,38 +170,38 @@
    "slip": 0.2,
    "adaptive": {
     "runs": 5200,
-    "right": 0.7742,
-    "wrongRule": 0.0073,
-    "unclear": 0.2121,
-    "secure": 0.0063,
-    "questions": 5.43,
+    "right": 0.7827,
+    "wrongRule": 0.0044,
+    "unclear": 0.2071,
+    "secure": 0.0058,
+    "questions": 5.44,
     "interval": {
-     "low": 0.7627,
-     "high": 0.7854
+     "low": 0.7713,
+     "high": 0.7937
     }
    },
    "random": {
     "runs": 5200,
-    "right": 0.4708,
-    "wrongRule": 0.0077,
-    "unclear": 0.5138,
-    "secure": 0.0077,
-    "questions": 7.05,
+    "right": 0.4698,
+    "wrongRule": 0.009,
+    "unclear": 0.5117,
+    "secure": 0.0094,
+    "questions": 7.06,
     "interval": {
-     "low": 0.4572,
-     "high": 0.4844
+     "low": 0.4563,
+     "high": 0.4834
     }
    },
    "falseAlarm": {
     "runs": 1000,
-    "right": 0.872,
+    "right": 0.832,
     "wrongRule": 0.004,
-    "unclear": 0.124,
-    "secure": 0.872,
-    "questions": 5.59,
+    "unclear": 0.164,
+    "secure": 0.832,
+    "questions": 5.79,
     "interval": {
-     "low": 0.8499,
-     "high": 0.8913
+     "low": 0.8076,
+     "high": 0.8539
     }
    }
   },
@@ -208,38 +209,38 @@
    "slip": 0.3,
    "adaptive": {
     "runs": 5200,
-    "right": 0.5823,
-    "wrongRule": 0.0083,
-    "unclear": 0.4008,
-    "secure": 0.0087,
-    "questions": 6.18,
+    "right": 0.5856,
+    "wrongRule": 0.0088,
+    "unclear": 0.3956,
+    "secure": 0.01,
+    "questions": 6.13,
     "interval": {
-     "low": 0.5688,
-     "high": 0.5956
+     "low": 0.5721,
+     "high": 0.5989
     }
    },
    "random": {
     "runs": 5200,
-    "right": 0.3325,
-    "wrongRule": 0.006,
-    "unclear": 0.6498,
-    "secure": 0.0117,
-    "questions": 7.29,
+    "right": 0.3354,
+    "wrongRule": 0.0058,
+    "unclear": 0.6462,
+    "secure": 0.0127,
+    "questions": 7.27,
     "interval": {
-     "low": 0.3198,
-     "high": 0.3454
+     "low": 0.3227,
+     "high": 0.3483
     }
    },
    "falseAlarm": {
     "runs": 1000,
-    "right": 0.688,
-    "wrongRule": 0.006,
-    "unclear": 0.306,
-    "secure": 0.688,
-    "questions": 5.98,
+    "right": 0.657,
+    "wrongRule": 0.007,
+    "unclear": 0.336,
+    "secure": 0.657,
+    "questions": 6.2,
     "interval": {
-     "low": 0.6586,
-     "high": 0.716
+     "low": 0.627,
+     "high": 0.6858
     }
    }
   }
@@ -253,7 +254,7 @@
     "wrongRule": 0,
     "unclear": 0.058,
     "secure": 0,
-    "questions": 4.45,
+    "questions": 4.42,
     "interval": {
      "low": 0.9258,
      "high": 0.9549
@@ -261,14 +262,108 @@
    },
    "random": {
     "runs": 1000,
-    "right": 0.788,
+    "right": 0.777,
     "wrongRule": 0,
-    "unclear": 0.212,
+    "unclear": 0.223,
     "secure": 0,
-    "questions": 5.36,
+    "questions": 5.33,
     "interval": {
-     "low": 0.7616,
-     "high": 0.8122
+     "low": 0.7502,
+     "high": 0.8017
+    }
+   },
+   "falseAlarm": [
+    {
+     "slip": 0,
+     "runs": 200,
+     "right": 1,
+     "wrongRule": 0,
+     "unclear": 0,
+     "secure": 1,
+     "questions": 5,
+     "interval": {
+      "low": 0.9812,
+      "high": 1
+     }
+    },
+    {
+     "slip": 0.05,
+     "runs": 200,
+     "right": 0.995,
+     "wrongRule": 0,
+     "unclear": 0.005,
+     "secure": 0.995,
+     "questions": 5.08,
+     "interval": {
+      "low": 0.9722,
+      "high": 0.9991
+     }
+    },
+    {
+     "slip": 0.1,
+     "runs": 200,
+     "right": 0.98,
+     "wrongRule": 0,
+     "unclear": 0.02,
+     "secure": 0.98,
+     "questions": 5.17,
+     "interval": {
+      "low": 0.9497,
+      "high": 0.9922
+     }
+    },
+    {
+     "slip": 0.2,
+     "runs": 200,
+     "right": 0.815,
+     "wrongRule": 0,
+     "unclear": 0.185,
+     "secure": 0.815,
+     "questions": 5.64,
+     "interval": {
+      "low": 0.7554,
+      "high": 0.8627
+     }
+    },
+    {
+     "slip": 0.3,
+     "runs": 200,
+     "right": 0.64,
+     "wrongRule": 0,
+     "unclear": 0.36,
+     "secure": 0.64,
+     "questions": 5.95,
+     "interval": {
+      "low": 0.5714,
+      "high": 0.7033
+     }
+    }
+   ]
+  },
+  {
+   "topic": "subtraction",
+   "adaptive": {
+    "runs": 1200,
+    "right": 0.8958,
+    "wrongRule": 0,
+    "unclear": 0.1042,
+    "secure": 0,
+    "questions": 4.67,
+    "interval": {
+     "low": 0.8773,
+     "high": 0.9119
+    }
+   },
+   "random": {
+    "runs": 1200,
+    "right": 0.4167,
+    "wrongRule": 0,
+    "unclear": 0.5817,
+    "secure": 0.0017,
+    "questions": 7.14,
+    "interval": {
+     "low": 0.3891,
+     "high": 0.4448
     }
    },
    "falseAlarm": [
@@ -292,7 +387,7 @@
      "wrongRule": 0,
      "unclear": 0.01,
      "secure": 0.99,
-     "questions": 5.07,
+     "questions": 5.06,
      "interval": {
       "low": 0.9643,
       "high": 0.9973
@@ -301,134 +396,40 @@
     {
      "slip": 0.1,
      "runs": 200,
-     "right": 0.97,
+     "right": 0.965,
      "wrongRule": 0,
-     "unclear": 0.03,
-     "secure": 0.97,
-     "questions": 5.11,
+     "unclear": 0.035,
+     "secure": 0.965,
+     "questions": 5.3,
      "interval": {
-      "low": 0.9361,
-      "high": 0.9862
+      "low": 0.9295,
+      "high": 0.9829
      }
     },
     {
      "slip": 0.2,
      "runs": 200,
-     "right": 0.875,
+     "right": 0.825,
      "wrongRule": 0,
-     "unclear": 0.125,
-     "secure": 0.875,
-     "questions": 5.42,
+     "unclear": 0.175,
+     "secure": 0.825,
+     "questions": 5.58,
      "interval": {
-      "low": 0.822,
-      "high": 0.9139
+      "low": 0.7664,
+      "high": 0.8714
      }
     },
     {
      "slip": 0.3,
      "runs": 200,
-     "right": 0.67,
-     "wrongRule": 0,
-     "unclear": 0.33,
-     "secure": 0.67,
-     "questions": 5.5,
+     "right": 0.675,
+     "wrongRule": 0.005,
+     "unclear": 0.32,
+     "secure": 0.675,
+     "questions": 5.83,
      "interval": {
-      "low": 0.6022,
-      "high": 0.7314
-     }
-    }
-   ]
-  },
-  {
-   "topic": "subtraction",
-   "adaptive": {
-    "runs": 1200,
-    "right": 0.905,
-    "wrongRule": 0,
-    "unclear": 0.095,
-    "secure": 0,
-    "questions": 4.61,
-    "interval": {
-     "low": 0.8871,
-     "high": 0.9203
-    }
-   },
-   "random": {
-    "runs": 1200,
-    "right": 0.4108,
-    "wrongRule": 0,
-    "unclear": 0.5875,
-    "secure": 0.0017,
-    "questions": 7.12,
-    "interval": {
-     "low": 0.3833,
-     "high": 0.4389
-    }
-   },
-   "falseAlarm": [
-    {
-     "slip": 0,
-     "runs": 200,
-     "right": 1,
-     "wrongRule": 0,
-     "unclear": 0,
-     "secure": 1,
-     "questions": 5,
-     "interval": {
-      "low": 0.9812,
-      "high": 1
-     }
-    },
-    {
-     "slip": 0.05,
-     "runs": 200,
-     "right": 1,
-     "wrongRule": 0,
-     "unclear": 0,
-     "secure": 1,
-     "questions": 5.03,
-     "interval": {
-      "low": 0.9812,
-      "high": 1
-     }
-    },
-    {
-     "slip": 0.1,
-     "runs": 200,
-     "right": 0.98,
-     "wrongRule": 0,
-     "unclear": 0.02,
-     "secure": 0.98,
-     "questions": 5.21,
-     "interval": {
-      "low": 0.9497,
-      "high": 0.9922
-     }
-    },
-    {
-     "slip": 0.2,
-     "runs": 200,
-     "right": 0.9,
-     "wrongRule": 0,
-     "unclear": 0.1,
-     "secure": 0.9,
-     "questions": 5.36,
-     "interval": {
-      "low": 0.8506,
-      "high": 0.9343
-     }
-    },
-    {
-     "slip": 0.3,
-     "runs": 200,
-     "right": 0.71,
-     "wrongRule": 0,
-     "unclear": 0.29,
-     "secure": 0.71,
-     "questions": 5.61,
-     "interval": {
-      "low": 0.6436,
-      "high": 0.7685
+      "low": 0.6073,
+      "high": 0.7361
      }
     }
    ]
@@ -437,26 +438,26 @@
    "topic": "negatives",
    "adaptive": {
     "runs": 1000,
-    "right": 0.91,
+    "right": 0.925,
     "wrongRule": 0.005,
-    "unclear": 0.074,
-    "secure": 0.011,
-    "questions": 4.67,
+    "unclear": 0.06,
+    "secure": 0.01,
+    "questions": 4.61,
     "interval": {
-     "low": 0.8907,
-     "high": 0.9262
+     "low": 0.907,
+     "high": 0.9397
     }
    },
    "random": {
     "runs": 1000,
-    "right": 0.463,
+    "right": 0.49,
     "wrongRule": 0,
-    "unclear": 0.53,
-    "secure": 0.007,
-    "questions": 6.86,
+    "unclear": 0.502,
+    "secure": 0.008,
+    "questions": 6.78,
     "interval": {
-     "low": 0.4323,
-     "high": 0.494
+     "low": 0.4591,
+     "high": 0.521
     }
    },
    "falseAlarm": [
@@ -480,7 +481,7 @@
      "wrongRule": 0,
      "unclear": 0.005,
      "secure": 0.995,
-     "questions": 5.04,
+     "questions": 5.05,
      "interval": {
       "low": 0.9722,
       "high": 0.9991
@@ -489,27 +490,27 @@
     {
      "slip": 0.1,
      "runs": 200,
-     "right": 0.985,
+     "right": 0.98,
      "wrongRule": 0,
-     "unclear": 0.015,
-     "secure": 0.985,
-     "questions": 5.19,
+     "unclear": 0.02,
+     "secure": 0.98,
+     "questions": 5.17,
      "interval": {
-      "low": 0.9568,
-      "high": 0.9949
+      "low": 0.9497,
+      "high": 0.9922
      }
     },
     {
      "slip": 0.2,
      "runs": 200,
-     "right": 0.88,
+     "right": 0.815,
      "wrongRule": 0,
-     "unclear": 0.12,
-     "secure": 0.88,
-     "questions": 5.56,
+     "unclear": 0.185,
+     "secure": 0.815,
+     "questions": 5.87,
      "interval": {
-      "low": 0.8277,
-      "high": 0.918
+      "low": 0.7554,
+      "high": 0.8627
      }
     },
     {
@@ -519,7 +520,7 @@
      "wrongRule": 0.005,
      "unclear": 0.32,
      "secure": 0.675,
-     "questions": 6.08,
+     "questions": 6,
      "interval": {
       "low": 0.6073,
       "high": 0.7361
@@ -531,26 +532,26 @@
    "topic": "decimals",
    "adaptive": {
     "runs": 1000,
-    "right": 0.946,
-    "wrongRule": 0.001,
-    "unclear": 0.051,
-    "secure": 0.002,
-    "questions": 5.3,
+    "right": 0.944,
+    "wrongRule": 0.002,
+    "unclear": 0.049,
+    "secure": 0.005,
+    "questions": 5.31,
     "interval": {
-     "low": 0.9302,
-     "high": 0.9584
+     "low": 0.928,
+     "high": 0.9566
     }
    },
    "random": {
     "runs": 1000,
-    "right": 0.602,
-    "wrongRule": 0.015,
-    "unclear": 0.367,
-    "secure": 0.016,
-    "questions": 9,
+    "right": 0.597,
+    "wrongRule": 0.025,
+    "unclear": 0.36,
+    "secure": 0.018,
+    "questions": 9.13,
     "interval": {
-     "low": 0.5713,
-     "high": 0.6319
+     "low": 0.5663,
+     "high": 0.627
     }
    },
    "falseAlarm": [
@@ -570,53 +571,53 @@
     {
      "slip": 0.05,
      "runs": 200,
-     "right": 0.995,
+     "right": 1,
      "wrongRule": 0,
-     "unclear": 0.005,
-     "secure": 0.995,
-     "questions": 5.04,
+     "unclear": 0,
+     "secure": 1,
+     "questions": 5.01,
      "interval": {
-      "low": 0.9722,
-      "high": 0.9991
+      "low": 0.9812,
+      "high": 1
      }
     },
     {
      "slip": 0.1,
      "runs": 200,
-     "right": 0.98,
-     "wrongRule": 0.005,
+     "right": 0.985,
+     "wrongRule": 0,
      "unclear": 0.015,
-     "secure": 0.98,
-     "questions": 5.32,
+     "secure": 0.985,
+     "questions": 5.4,
      "interval": {
-      "low": 0.9497,
-      "high": 0.9922
+      "low": 0.9568,
+      "high": 0.9949
      }
     },
     {
      "slip": 0.2,
      "runs": 200,
-     "right": 0.885,
+     "right": 0.875,
      "wrongRule": 0.02,
-     "unclear": 0.095,
-     "secure": 0.885,
-     "questions": 6.04,
+     "unclear": 0.105,
+     "secure": 0.875,
+     "questions": 6.29,
      "interval": {
-      "low": 0.8334,
-      "high": 0.9221
+      "low": 0.822,
+      "high": 0.9139
      }
     },
     {
      "slip": 0.3,
      "runs": 200,
-     "right": 0.745,
+     "right": 0.65,
      "wrongRule": 0.025,
-     "unclear": 0.23,
-     "secure": 0.745,
-     "questions": 6.93,
+     "unclear": 0.325,
+     "secure": 0.65,
+     "questions": 7.36,
      "interval": {
-      "low": 0.6804,
-      "high": 0.8004
+      "low": 0.5816,
+      "high": 0.7127
      }
     }
    ]
@@ -625,26 +626,26 @@
    "topic": "equations",
    "adaptive": {
     "runs": 1000,
-    "right": 0.977,
+    "right": 0.975,
     "wrongRule": 0,
-    "unclear": 0.023,
+    "unclear": 0.025,
     "secure": 0,
     "questions": 4.26,
     "interval": {
-     "low": 0.9657,
-     "high": 0.9846
+     "low": 0.9634,
+     "high": 0.983
     }
    },
    "random": {
     "runs": 1000,
-    "right": 0.868,
+    "right": 0.873,
     "wrongRule": 0,
-    "unclear": 0.132,
+    "unclear": 0.127,
     "secure": 0,
     "questions": 4.81,
     "interval": {
-     "low": 0.8456,
-     "high": 0.8876
+     "low": 0.8509,
+     "high": 0.8922
     }
    },
    "falseAlarm": [
@@ -664,53 +665,53 @@
     {
      "slip": 0.05,
      "runs": 200,
-     "right": 0.995,
+     "right": 1,
      "wrongRule": 0,
-     "unclear": 0.005,
-     "secure": 0.995,
-     "questions": 5.04,
+     "unclear": 0,
+     "secure": 1,
+     "questions": 5.12,
      "interval": {
-      "low": 0.9722,
-      "high": 0.9991
+      "low": 0.9812,
+      "high": 1
      }
     },
     {
      "slip": 0.1,
      "runs": 200,
-     "right": 0.965,
+     "right": 0.96,
      "wrongRule": 0,
-     "unclear": 0.035,
-     "secure": 0.965,
-     "questions": 5.13,
+     "unclear": 0.04,
+     "secure": 0.96,
+     "questions": 5.16,
      "interval": {
-      "low": 0.9295,
-      "high": 0.9829
+      "low": 0.9231,
+      "high": 0.9796
      }
     },
     {
      "slip": 0.2,
      "runs": 200,
-     "right": 0.82,
+     "right": 0.83,
      "wrongRule": 0,
-     "unclear": 0.18,
-     "secure": 0.82,
-     "questions": 5.58,
+     "unclear": 0.17,
+     "secure": 0.83,
+     "questions": 5.54,
      "interval": {
-      "low": 0.7609,
-      "high": 0.8671
+      "low": 0.7718,
+      "high": 0.8757
      }
     },
     {
      "slip": 0.3,
      "runs": 200,
-     "right": 0.64,
+     "right": 0.645,
      "wrongRule": 0,
-     "unclear": 0.36,
-     "secure": 0.64,
-     "questions": 5.79,
+     "unclear": 0.355,
+     "secure": 0.645,
+     "questions": 5.84,
      "interval": {
-      "low": 0.5714,
-      "high": 0.7033
+      "low": 0.5765,
+      "high": 0.708
      }
     }
    ]
@@ -721,11 +722,53 @@
    "topic": "fractions",
    "rule": "add-across",
    "runs": 200,
+   "right": 0.995,
+   "wrongRule": 0,
+   "unclear": 0.005,
+   "secure": 0,
+   "questions": 4.14,
+   "interval": {
+    "low": 0.9722,
+    "high": 0.9991
+   }
+  },
+  {
+   "topic": "fractions",
+   "rule": "bigger-bottom",
+   "runs": 200,
+   "right": 0.935,
+   "wrongRule": 0,
+   "unclear": 0.065,
+   "secure": 0,
+   "questions": 4.54,
+   "interval": {
+    "low": 0.892,
+    "high": 0.9616
+   }
+  },
+  {
+   "topic": "fractions",
+   "rule": "tops-unchanged",
+   "runs": 200,
+   "right": 0.89,
+   "wrongRule": 0,
+   "unclear": 0.11,
+   "secure": 0,
+   "questions": 4.71,
+   "interval": {
+    "low": 0.8391,
+    "high": 0.9262
+   }
+  },
+  {
+   "topic": "fractions",
+   "rule": "multiply-across",
+   "runs": 200,
    "right": 0.98,
    "wrongRule": 0,
    "unclear": 0.02,
    "secure": 0,
-   "questions": 4.2,
+   "questions": 4.14,
    "interval": {
     "low": 0.9497,
     "high": 0.9922
@@ -733,251 +776,167 @@
   },
   {
    "topic": "fractions",
-   "rule": "bigger-bottom",
-   "runs": 200,
-   "right": 0.93,
-   "wrongRule": 0,
-   "unclear": 0.07,
-   "secure": 0,
-   "questions": 4.59,
-   "interval": {
-    "low": 0.8859,
-    "high": 0.9578
-   }
-  },
-  {
-   "topic": "fractions",
-   "rule": "tops-unchanged",
-   "runs": 200,
-   "right": 0.9,
-   "wrongRule": 0,
-   "unclear": 0.1,
-   "secure": 0,
-   "questions": 4.67,
-   "interval": {
-    "low": 0.8506,
-    "high": 0.9343
-   }
-  },
-  {
-   "topic": "fractions",
-   "rule": "multiply-across",
-   "runs": 200,
-   "right": 0.985,
-   "wrongRule": 0,
-   "unclear": 0.015,
-   "secure": 0,
-   "questions": 4.18,
-   "interval": {
-    "low": 0.9568,
-    "high": 0.9949
-   }
-  },
-  {
-   "topic": "fractions",
    "rule": "add-to-scale",
    "runs": 200,
-   "right": 0.915,
+   "right": 0.91,
    "wrongRule": 0,
-   "unclear": 0.085,
+   "unclear": 0.09,
    "secure": 0,
    "questions": 4.58,
    "interval": {
-    "low": 0.8681,
-    "high": 0.9463
+    "low": 0.8622,
+    "high": 0.9423
    }
   },
   {
    "topic": "subtraction",
    "rule": "smaller-from-larger",
    "runs": 200,
-   "right": 0.84,
+   "right": 0.82,
    "wrongRule": 0,
-   "unclear": 0.16,
+   "unclear": 0.18,
    "secure": 0,
-   "questions": 4.83,
+   "questions": 4.92,
    "interval": {
-    "low": 0.7829,
-    "high": 0.8843
+    "low": 0.7609,
+    "high": 0.8671
    }
   },
   {
    "topic": "subtraction",
    "rule": "no-payback",
    "runs": 200,
-   "right": 0.83,
+   "right": 0.845,
    "wrongRule": 0,
-   "unclear": 0.17,
+   "unclear": 0.155,
    "secure": 0,
-   "questions": 4.88,
+   "questions": 4.81,
    "interval": {
-    "low": 0.7718,
-    "high": 0.8757
+    "low": 0.7884,
+    "high": 0.8886
    }
   },
   {
    "topic": "subtraction",
    "rule": "stop-at-zero",
    "runs": 200,
-   "right": 0.96,
+   "right": 0.945,
    "wrongRule": 0,
-   "unclear": 0.04,
+   "unclear": 0.055,
    "secure": 0,
-   "questions": 4.42,
+   "questions": 4.49,
    "interval": {
-    "low": 0.9231,
-    "high": 0.9796
+    "low": 0.9042,
+    "high": 0.969
    }
   },
   {
    "topic": "subtraction",
    "rule": "jump-over-zero",
    "runs": 200,
-   "right": 0.925,
+   "right": 0.945,
    "wrongRule": 0,
-   "unclear": 0.075,
+   "unclear": 0.055,
    "secure": 0,
-   "questions": 4.55,
+   "questions": 4.51,
    "interval": {
-    "low": 0.88,
-    "high": 0.954
+    "low": 0.9042,
+    "high": 0.969
    }
   },
   {
    "topic": "subtraction",
    "rule": "zero-gives-digit",
    "runs": 200,
-   "right": 0.94,
+   "right": 0.91,
    "wrongRule": 0,
-   "unclear": 0.06,
+   "unclear": 0.09,
    "secure": 0,
-   "questions": 4.46,
+   "questions": 4.67,
    "interval": {
-    "low": 0.8981,
-    "high": 0.9653
+    "low": 0.8622,
+    "high": 0.9423
    }
   },
   {
    "topic": "subtraction",
    "rule": "zero-to-nine",
    "runs": 200,
-   "right": 0.935,
+   "right": 0.91,
    "wrongRule": 0,
-   "unclear": 0.065,
+   "unclear": 0.09,
    "secure": 0,
-   "questions": 4.53,
+   "questions": 4.63,
    "interval": {
-    "low": 0.892,
-    "high": 0.9616
+    "low": 0.8622,
+    "high": 0.9423
    }
   },
   {
    "topic": "negatives",
    "rule": "swap-round",
    "runs": 200,
-   "right": 0.905,
+   "right": 0.895,
    "wrongRule": 0,
-   "unclear": 0.055,
+   "unclear": 0.065,
    "secure": 0.04,
-   "questions": 4.83,
+   "questions": 4.96,
    "interval": {
-    "low": 0.8564,
-    "high": 0.9383
+    "low": 0.8448,
+    "high": 0.9303
    }
   },
   {
    "topic": "negatives",
    "rule": "two-minuses-plus",
    "runs": 200,
-   "right": 0.935,
+   "right": 0.93,
    "wrongRule": 0,
-   "unclear": 0.05,
-   "secure": 0.015,
-   "questions": 4.55,
+   "unclear": 0.06,
+   "secure": 0.01,
+   "questions": 4.56,
    "interval": {
-    "low": 0.892,
-    "high": 0.9616
+    "low": 0.8859,
+    "high": 0.9578
    }
   },
   {
    "topic": "negatives",
    "rule": "drop-second-sign",
    "runs": 200,
-   "right": 0.9,
+   "right": 0.92,
    "wrongRule": 0,
-   "unclear": 0.1,
+   "unclear": 0.08,
    "secure": 0,
-   "questions": 4.78,
+   "questions": 4.69,
    "interval": {
-    "low": 0.8506,
-    "high": 0.9343
+    "low": 0.874,
+    "high": 0.9502
    }
   },
   {
    "topic": "negatives",
    "rule": "minus-outside",
    "runs": 200,
-   "right": 0.93,
+   "right": 0.945,
    "wrongRule": 0,
-   "unclear": 0.07,
+   "unclear": 0.055,
    "secure": 0,
-   "questions": 4.55,
+   "questions": 4.44,
    "interval": {
-    "low": 0.8859,
-    "high": 0.9578
+    "low": 0.9042,
+    "high": 0.969
    }
   },
   {
    "topic": "negatives",
    "rule": "drop-all-signs",
    "runs": 200,
-   "right": 0.88,
-   "wrongRule": 0.025,
-   "unclear": 0.095,
-   "secure": 0,
-   "questions": 4.65,
-   "interval": {
-    "low": 0.8277,
-    "high": 0.918
-   }
-  },
-  {
-   "topic": "decimals",
-   "rule": "whole-number",
-   "runs": 200,
-   "right": 0.955,
-   "wrongRule": 0.005,
-   "unclear": 0.035,
-   "secure": 0.005,
-   "questions": 4.97,
-   "interval": {
-    "low": 0.9167,
-    "high": 0.9761
-   }
-  },
-  {
-   "topic": "decimals",
-   "rule": "longer-bigger",
-   "runs": 200,
-   "right": 0.95,
-   "wrongRule": 0,
-   "unclear": 0.045,
-   "secure": 0.005,
-   "questions": 5.21,
-   "interval": {
-    "low": 0.9104,
-    "high": 0.9726
-   }
-  },
-  {
-   "topic": "decimals",
-   "rule": "shorter-bigger",
-   "runs": 200,
    "right": 0.935,
-   "wrongRule": 0,
-   "unclear": 0.065,
+   "wrongRule": 0.025,
+   "unclear": 0.04,
    "secure": 0,
-   "questions": 5.96,
+   "questions": 4.39,
    "interval": {
     "low": 0.892,
     "high": 0.9616
@@ -985,58 +944,100 @@
   },
   {
    "topic": "decimals",
+   "rule": "whole-number",
+   "runs": 200,
+   "right": 0.92,
+   "wrongRule": 0,
+   "unclear": 0.08,
+   "secure": 0,
+   "questions": 5.5,
+   "interval": {
+    "low": 0.874,
+    "high": 0.9502
+   }
+  },
+  {
+   "topic": "decimals",
+   "rule": "longer-bigger",
+   "runs": 200,
+   "right": 0.965,
+   "wrongRule": 0,
+   "unclear": 0.025,
+   "secure": 0.01,
+   "questions": 4.96,
+   "interval": {
+    "low": 0.9295,
+    "high": 0.9829
+   }
+  },
+  {
+   "topic": "decimals",
+   "rule": "shorter-bigger",
+   "runs": 200,
+   "right": 0.94,
+   "wrongRule": 0.005,
+   "unclear": 0.055,
+   "secure": 0,
+   "questions": 5.89,
+   "interval": {
+    "low": 0.8981,
+    "high": 0.9653
+   }
+  },
+  {
+   "topic": "decimals",
    "rule": "upside-down",
    "runs": 200,
-   "right": 0.96,
-   "wrongRule": 0,
-   "unclear": 0.04,
+   "right": 0.98,
+   "wrongRule": 0.005,
+   "unclear": 0.015,
    "secure": 0,
-   "questions": 5.16,
+   "questions": 5.06,
    "interval": {
-    "low": 0.9231,
-    "high": 0.9796
+    "low": 0.9497,
+    "high": 0.9922
    }
   },
   {
    "topic": "decimals",
    "rule": "money",
    "runs": 200,
-   "right": 0.93,
+   "right": 0.915,
    "wrongRule": 0,
    "unclear": 0.07,
-   "secure": 0,
-   "questions": 5.2,
+   "secure": 0.015,
+   "questions": 5.13,
    "interval": {
-    "low": 0.8859,
-    "high": 0.9578
+    "low": 0.8681,
+    "high": 0.9463
    }
   },
   {
    "topic": "equations",
    "rule": "same-sign-move",
    "runs": 200,
-   "right": 0.985,
+   "right": 0.995,
    "wrongRule": 0,
-   "unclear": 0.015,
+   "unclear": 0.005,
    "secure": 0,
-   "questions": 4.2,
+   "questions": 4.16,
    "interval": {
-    "low": 0.9568,
-    "high": 0.9949
+    "low": 0.9722,
+    "high": 0.9991
    }
   },
   {
    "topic": "equations",
    "rule": "subtract-the-times",
    "runs": 200,
-   "right": 0.985,
+   "right": 1,
    "wrongRule": 0,
-   "unclear": 0.015,
+   "unclear": 0,
    "secure": 0,
-   "questions": 4.22,
+   "questions": 4.08,
    "interval": {
-    "low": 0.9568,
-    "high": 0.9949
+    "low": 0.9812,
+    "high": 1
    }
   },
   {
@@ -1047,7 +1048,7 @@
    "wrongRule": 0,
    "unclear": 0.025,
    "secure": 0,
-   "questions": 4.26,
+   "questions": 4.17,
    "interval": {
     "low": 0.9428,
     "high": 0.9893
@@ -1057,28 +1058,28 @@
    "topic": "equations",
    "rule": "divide-one-side-part",
    "runs": 200,
-   "right": 0.995,
+   "right": 0.97,
    "wrongRule": 0,
-   "unclear": 0.005,
+   "unclear": 0.03,
    "secure": 0,
-   "questions": 4.06,
+   "questions": 4.32,
    "interval": {
-    "low": 0.9722,
-    "high": 0.9991
+    "low": 0.9361,
+    "high": 0.9862
    }
   },
   {
    "topic": "equations",
    "rule": "divide-wrong-way",
    "runs": 200,
-   "right": 0.945,
+   "right": 0.935,
    "wrongRule": 0,
-   "unclear": 0.055,
+   "unclear": 0.065,
    "secure": 0,
-   "questions": 4.54,
+   "questions": 4.57,
    "interval": {
-    "low": 0.9042,
-    "high": 0.969
+    "low": 0.892,
+    "high": 0.9616
    }
   }
  ],
@@ -1091,95 +1092,95 @@
   },
   {
    "topic": "decimals",
-   "truth": "correct",
-   "named": "longer-bigger",
+   "truth": "shorter-bigger",
+   "named": "upside-down",
    "share": 0.005
   },
   {
    "topic": "decimals",
-   "truth": "whole-number",
-   "named": "longer-bigger",
+   "truth": "upside-down",
+   "named": "whole-number",
    "share": 0.005
   }
  ],
  "curve": [
   {
    "questions": 1,
-   "adaptive": 0.7191,
-   "random": 0.5929
+   "adaptive": 0.7213,
+   "random": 0.5928
   },
   {
    "questions": 2,
-   "adaptive": 0.9139,
-   "random": 0.7379
+   "adaptive": 0.9123,
+   "random": 0.7439
   },
   {
    "questions": 3,
-   "adaptive": 0.9581,
-   "random": 0.8184
+   "adaptive": 0.9609,
+   "random": 0.8171
   },
   {
    "questions": 4,
-   "adaptive": 0.9817,
-   "random": 0.8652
+   "adaptive": 0.9803,
+   "random": 0.8658
   },
   {
    "questions": 5,
-   "adaptive": 0.9899,
-   "random": 0.8978
+   "adaptive": 0.9894,
+   "random": 0.9013
   },
   {
    "questions": 6,
-   "adaptive": 0.9945,
-   "random": 0.9222
+   "adaptive": 0.9927,
+   "random": 0.924
   },
   {
    "questions": 7,
-   "adaptive": 0.9962,
-   "random": 0.9354
+   "adaptive": 0.9953,
+   "random": 0.9389
   },
   {
    "questions": 8,
    "adaptive": 0.9973,
-   "random": 0.9446
+   "random": 0.9492
   },
   {
    "questions": 9,
-   "adaptive": 0.9977,
-   "random": 0.9541
+   "adaptive": 0.9975,
+   "random": 0.9597
   },
   {
    "questions": 10,
-   "adaptive": 0.998,
-   "random": 0.9618
+   "adaptive": 0.9987,
+   "random": 0.9679
   }
  ],
  "curveByTopic": {
   "fractions": [
    {
     "questions": 1,
-    "adaptive": 0.9167,
-    "random": 0.8475
+    "adaptive": 0.9283,
+    "random": 0.8633
    },
    {
     "questions": 2,
-    "adaptive": 0.9783,
-    "random": 0.9542
+    "adaptive": 0.9842,
+    "random": 0.9658
    },
    {
     "questions": 3,
-    "adaptive": 0.9933,
-    "random": 0.9867
+    "adaptive": 0.9967,
+    "random": 0.9942
    },
    {
     "questions": 4,
-    "adaptive": 0.9992,
-    "random": 0.9958
+    "adaptive": 1,
+    "random": 1
    },
    {
     "questions": 5,
     "adaptive": 1,
-    "random": 0.9983
+    "random": 0.9992
    },
    {
     "questions": 6,
@@ -1210,209 +1211,209 @@
   "subtraction": [
    {
     "questions": 1,
-    "adaptive": 0.7771,
-    "random": 0.5493
+    "adaptive": 0.7814,
+    "random": 0.5314
    },
    {
     "questions": 2,
-    "adaptive": 0.9593,
-    "random": 0.7243
+    "adaptive": 0.9471,
+    "random": 0.7314
    },
    {
     "questions": 3,
-    "adaptive": 0.9936,
-    "random": 0.8193
+    "adaptive": 0.9921,
+    "random": 0.8307
    },
    {
     "questions": 4,
-    "adaptive": 0.9993,
-    "random": 0.8836
+    "adaptive": 0.9957,
+    "random": 0.9
    },
    {
     "questions": 5,
-    "adaptive": 0.9993,
-    "random": 0.9307
+    "adaptive": 0.9979,
+    "random": 0.9357
    },
    {
     "questions": 6,
     "adaptive": 0.9993,
-    "random": 0.9629
+    "random": 0.9593
    },
    {
     "questions": 7,
     "adaptive": 1,
-    "random": 0.9729
+    "random": 0.9771
    },
    {
     "questions": 8,
     "adaptive": 1,
-    "random": 0.9836
+    "random": 0.9879
    },
    {
     "questions": 9,
     "adaptive": 1,
-    "random": 0.9907
+    "random": 0.9943
    },
    {
     "questions": 10,
     "adaptive": 1,
-    "random": 0.995
+    "random": 0.9986
    }
   ],
   "negatives": [
    {
     "questions": 1,
-    "adaptive": 0.5217,
-    "random": 0.4017
+    "adaptive": 0.535,
+    "random": 0.4125
    },
    {
     "questions": 2,
-    "adaptive": 0.8217,
-    "random": 0.6142
+    "adaptive": 0.8175,
+    "random": 0.63
    },
    {
     "questions": 3,
-    "adaptive": 0.9442,
-    "random": 0.7492
+    "adaptive": 0.9375,
+    "random": 0.7375
    },
    {
     "questions": 4,
-    "adaptive": 0.9733,
-    "random": 0.8283
+    "adaptive": 0.9717,
+    "random": 0.8142
    },
    {
     "questions": 5,
-    "adaptive": 0.9817,
-    "random": 0.8758
+    "adaptive": 0.9842,
+    "random": 0.8717
    },
    {
     "questions": 6,
-    "adaptive": 0.9883,
-    "random": 0.905
+    "adaptive": 0.9892,
+    "random": 0.8992
    },
    {
     "questions": 7,
-    "adaptive": 0.9917,
-    "random": 0.9242
+    "adaptive": 0.99,
+    "random": 0.915
    },
    {
     "questions": 8,
-    "adaptive": 0.9933,
-    "random": 0.9342
+    "adaptive": 0.9942,
+    "random": 0.9283
    },
    {
     "questions": 9,
-    "adaptive": 0.9942,
-    "random": 0.9483
+    "adaptive": 0.9958,
+    "random": 0.945
    },
    {
     "questions": 10,
-    "adaptive": 0.9958,
+    "adaptive": 0.9967,
     "random": 0.9575
    }
   ],
   "decimals": [
    {
     "questions": 1,
-    "adaptive": 0.4458,
-    "random": 0.3608
+    "adaptive": 0.4425,
+    "random": 0.3492
    },
    {
     "questions": 2,
-    "adaptive": 0.82,
-    "random": 0.495
+    "adaptive": 0.825,
+    "random": 0.4917
    },
    {
     "questions": 3,
-    "adaptive": 0.86,
-    "random": 0.5867
+    "adaptive": 0.8808,
+    "random": 0.5833
    },
    {
     "questions": 4,
-    "adaptive": 0.9367,
-    "random": 0.6492
+    "adaptive": 0.9342,
+    "random": 0.6567
    },
    {
     "questions": 5,
-    "adaptive": 0.9683,
-    "random": 0.7075
+    "adaptive": 0.965,
+    "random": 0.73
    },
    {
     "questions": 6,
-    "adaptive": 0.985,
-    "random": 0.7558
+    "adaptive": 0.975,
+    "random": 0.7833
    },
    {
     "questions": 7,
-    "adaptive": 0.9892,
-    "random": 0.7883
+    "adaptive": 0.9867,
+    "random": 0.8158
    },
    {
     "questions": 8,
-    "adaptive": 0.9933,
-    "random": 0.8108
+    "adaptive": 0.9925,
+    "random": 0.84
    },
    {
     "questions": 9,
-    "adaptive": 0.9942,
-    "random": 0.8342
+    "adaptive": 0.9917,
+    "random": 0.8658
    },
    {
     "questions": 10,
-    "adaptive": 0.9942,
-    "random": 0.8567
+    "adaptive": 0.9967,
+    "random": 0.8858
    }
   ],
   "equations": [
    {
     "questions": 1,
-    "adaptive": 0.9342,
-    "random": 0.805
+    "adaptive": 0.9192,
+    "random": 0.8075
    },
    {
     "questions": 2,
-    "adaptive": 0.99,
-    "random": 0.9017
+    "adaptive": 0.9875,
+    "random": 0.9008
    },
    {
     "questions": 3,
-    "adaptive": 0.9992,
-    "random": 0.95
+    "adaptive": 0.9975,
+    "random": 0.94
    },
    {
     "questions": 4,
     "adaptive": 1,
-    "random": 0.9692
+    "random": 0.9583
    },
    {
     "questions": 5,
     "adaptive": 1,
-    "random": 0.9767
+    "random": 0.97
    },
    {
     "questions": 6,
     "adaptive": 1,
-    "random": 0.9875
+    "random": 0.9783
    },
    {
     "questions": 7,
     "adaptive": 1,
-    "random": 0.9917
+    "random": 0.9867
    },
    {
     "questions": 8,
     "adaptive": 1,
-    "random": 0.9942
+    "random": 0.99
    },
    {
     "questions": 9,
     "adaptive": 1,
-    "random": 0.9975
+    "random": 0.9933
    },
    {
     "questions": 10,
     "adaptive": 1,
-    "random": 1
+    "random": 0.9975
    }
   ]
  },
@@ -1421,26 +1422,26 @@
    "topic": "fractions",
    "misruleStudents": {
     "runs": 1000,
-    "right": 0.931,
+    "right": 0.932,
     "wrongRule": 0,
-    "unclear": 0.069,
+    "unclear": 0.068,
     "secure": 0,
     "questions": 10,
     "interval": {
-     "low": 0.9136,
-     "high": 0.9451
+     "low": 0.9147,
+     "high": 0.946
     }
    },
    "correctStudents": {
     "runs": 200,
-    "right": 0.995,
+    "right": 0.955,
     "wrongRule": 0,
-    "unclear": 0.005,
-    "secure": 0.995,
+    "unclear": 0.045,
+    "secure": 0.955,
     "questions": 10,
     "interval": {
-     "low": 0.9722,
-     "high": 0.9991
+     "low": 0.9167,
+     "high": 0.9761
     }
    }
   },
@@ -1448,26 +1449,26 @@
    "topic": "subtraction",
    "misruleStudents": {
     "runs": 1200,
-    "right": 0.8058,
+    "right": 0.8125,
     "wrongRule": 0,
-    "unclear": 0.1942,
+    "unclear": 0.1875,
     "secure": 0,
     "questions": 10,
     "interval": {
-     "low": 0.7825,
-     "high": 0.8272
+     "low": 0.7894,
+     "high": 0.8336
     }
    },
    "correctStudents": {
     "runs": 200,
-    "right": 0.98,
+    "right": 0.915,
     "wrongRule": 0,
-    "unclear": 0.02,
-    "secure": 0.98,
+    "unclear": 0.085,
+    "secure": 0.915,
     "questions": 10,
     "interval": {
-     "low": 0.9497,
-     "high": 0.9922
+     "low": 0.8681,
+     "high": 0.9463
     }
    }
   },
@@ -1475,26 +1476,26 @@
    "topic": "negatives",
    "misruleStudents": {
     "runs": 1000,
-    "right": 0.737,
+    "right": 0.729,
     "wrongRule": 0,
-    "unclear": 0.263,
-    "secure": 0,
+    "unclear": 0.27,
+    "secure": 0.001,
     "questions": 10,
     "interval": {
-     "low": 0.7088,
-     "high": 0.7633
+     "low": 0.7006,
+     "high": 0.7556
     }
    },
    "correctStudents": {
     "runs": 200,
-    "right": 0.97,
+    "right": 0.925,
     "wrongRule": 0,
-    "unclear": 0.03,
-    "secure": 0.97,
+    "unclear": 0.075,
+    "secure": 0.925,
     "questions": 10,
     "interval": {
-     "low": 0.9361,
-     "high": 0.9862
+     "low": 0.88,
+     "high": 0.954
     }
    }
   },
@@ -1503,8 +1504,8 @@
    "misruleStudents": {
     "runs": 1000,
     "right": 0.83,
-    "wrongRule": 0,
-    "unclear": 0.17,
+    "wrongRule": 0.004,
+    "unclear": 0.166,
     "secure": 0,
     "questions": 12,
     "interval": {
@@ -1514,14 +1515,14 @@
    },
    "correctStudents": {
     "runs": 200,
-    "right": 0.95,
+    "right": 0.975,
     "wrongRule": 0,
-    "unclear": 0.05,
-    "secure": 0.95,
+    "unclear": 0.025,
+    "secure": 0.975,
     "questions": 12,
     "interval": {
-     "low": 0.9104,
-     "high": 0.9726
+     "low": 0.9428,
+     "high": 0.9893
     }
    }
   },
@@ -1529,26 +1530,26 @@
    "topic": "equations",
    "misruleStudents": {
     "runs": 1000,
-    "right": 0.897,
+    "right": 0.888,
     "wrongRule": 0,
-    "unclear": 0.103,
+    "unclear": 0.112,
     "secure": 0,
     "questions": 10,
     "interval": {
-     "low": 0.8766,
-     "high": 0.9143
+     "low": 0.8669,
+     "high": 0.9061
     }
    },
    "correctStudents": {
     "runs": 200,
-    "right": 0.985,
+    "right": 0.93,
     "wrongRule": 0,
-    "unclear": 0.015,
-    "secure": 0.985,
+    "unclear": 0.07,
+    "secure": 0.93,
     "questions": 10,
     "interval": {
-     "low": 0.9568,
-     "high": 0.9949
+     "low": 0.8859,
+     "high": 0.9578
     }
    }
   }
@@ -1556,14 +1557,14 @@
  "leaveOut": {
   "overall": {
    "runs": 5200,
-   "right": 0.7133,
-   "wrongRule": 0.1315,
-   "unclear": 0.7133,
-   "secure": 0.1552,
-   "questions": 5.74,
+   "right": 0.7352,
+   "wrongRule": 0.1238,
+   "unclear": 0.7352,
+   "secure": 0.141,
+   "questions": 5.79,
    "interval": {
-    "low": 0.7008,
-    "high": 0.7254
+    "low": 0.723,
+    "high": 0.747
    }
   },
   "byRule": [
@@ -1620,7 +1621,7 @@
     "wrongRule": 0,
     "unclear": 1,
     "secure": 0,
-    "questions": 5.04,
+    "questions": 5.02,
     "interval": {
      "low": 0.9812,
      "high": 1
@@ -1646,18 +1647,18 @@
     "topic": "subtraction",
     "rule": "smaller-from-larger",
     "runs": 200,
-    "right": 0.975,
-    "wrongRule": 0.025,
-    "unclear": 0.975,
+    "right": 0.99,
+    "wrongRule": 0.01,
+    "unclear": 0.99,
     "secure": 0,
-    "questions": 7.89,
+    "questions": 7.96,
     "interval": {
-     "low": 0.9428,
-     "high": 0.9893
+     "low": 0.9643,
+     "high": 0.9973
     },
     "mostNamed": {
      "rule": "zero-gives-digit",
-     "share": 0.025
+     "share": 0.01
     }
    },
    {
@@ -1668,7 +1669,7 @@
     "wrongRule": 0,
     "unclear": 1,
     "secure": 0,
-    "questions": 5.01,
+    "questions": 5.02,
     "interval": {
      "low": 0.9812,
      "high": 1
@@ -1679,14 +1680,14 @@
     "topic": "subtraction",
     "rule": "stop-at-zero",
     "runs": 200,
-    "right": 0.995,
+    "right": 0.985,
     "wrongRule": 0,
-    "unclear": 0.995,
-    "secure": 0.005,
-    "questions": 5.07,
+    "unclear": 0.985,
+    "secure": 0.015,
+    "questions": 5,
     "interval": {
-     "low": 0.9722,
-     "high": 0.9991
+     "low": 0.9568,
+     "high": 0.9949
     },
     "mostNamed": null
    },
@@ -1709,18 +1710,18 @@
     "topic": "subtraction",
     "rule": "zero-gives-digit",
     "runs": 200,
-    "right": 0.43,
-    "wrongRule": 0.135,
-    "unclear": 0.43,
-    "secure": 0.435,
-    "questions": 6.42,
+    "right": 0.535,
+    "wrongRule": 0.09,
+    "unclear": 0.535,
+    "secure": 0.375,
+    "questions": 6.43,
     "interval": {
-     "low": 0.3633,
-     "high": 0.4993
+     "low": 0.4659,
+     "high": 0.6028
     },
     "mostNamed": {
      "rule": "smaller-from-larger",
-     "share": 0.135
+     "share": 0.09
     }
    },
    {
@@ -1742,14 +1743,14 @@
     "topic": "negatives",
     "rule": "swap-round",
     "runs": 200,
-    "right": 0.065,
+    "right": 0.12,
     "wrongRule": 0,
-    "unclear": 0.065,
-    "secure": 0.935,
-    "questions": 5.27,
+    "unclear": 0.12,
+    "secure": 0.88,
+    "questions": 5.44,
     "interval": {
-     "low": 0.0384,
-     "high": 0.108
+     "low": 0.082,
+     "high": 0.1723
     },
     "mostNamed": null
    },
@@ -1757,158 +1758,158 @@
     "topic": "negatives",
     "rule": "two-minuses-plus",
     "runs": 200,
-    "right": 0.455,
-    "wrongRule": 0.04,
-    "unclear": 0.455,
-    "secure": 0.505,
-    "questions": 6.38,
+    "right": 0.515,
+    "wrongRule": 0.015,
+    "unclear": 0.515,
+    "secure": 0.47,
+    "questions": 6.58,
     "interval": {
-     "low": 0.3875,
-     "high": 0.5242
+     "low": 0.4461,
+     "high": 0.5833
     },
     "mostNamed": {
      "rule": "drop-all-signs",
-     "share": 0.04
+     "share": 0.015
     }
    },
    {
     "topic": "negatives",
     "rule": "drop-second-sign",
     "runs": 200,
-    "right": 0.345,
-    "wrongRule": 0.055,
-    "unclear": 0.345,
-    "secure": 0.6,
-    "questions": 6.17,
+    "right": 0.405,
+    "wrongRule": 0.075,
+    "unclear": 0.405,
+    "secure": 0.52,
+    "questions": 6.21,
     "interval": {
-     "low": 0.2826,
-     "high": 0.4132
+     "low": 0.3394,
+     "high": 0.4742
     },
     "mostNamed": {
      "rule": "minus-outside",
-     "share": 0.055
+     "share": 0.075
     }
    },
    {
     "topic": "negatives",
     "rule": "minus-outside",
     "runs": 200,
-    "right": 0.74,
-    "wrongRule": 0.255,
-    "unclear": 0.74,
-    "secure": 0.005,
-    "questions": 7.5,
+    "right": 0.775,
+    "wrongRule": 0.225,
+    "unclear": 0.775,
+    "secure": 0,
+    "questions": 7.49,
     "interval": {
-     "low": 0.6751,
-     "high": 0.7959
+     "low": 0.7123,
+     "high": 0.8274
     },
     "mostNamed": {
      "rule": "drop-second-sign",
-     "share": 0.255
+     "share": 0.225
     }
    },
    {
     "topic": "negatives",
     "rule": "drop-all-signs",
     "runs": 200,
-    "right": 0.91,
-    "wrongRule": 0.09,
-    "unclear": 0.91,
+    "right": 0.965,
+    "wrongRule": 0.035,
+    "unclear": 0.965,
     "secure": 0,
-    "questions": 7.27,
+    "questions": 7.29,
     "interval": {
-     "low": 0.8622,
-     "high": 0.9423
+     "low": 0.9295,
+     "high": 0.9829
     },
     "mostNamed": {
      "rule": "swap-round",
-     "share": 0.07
+     "share": 0.035
     }
    },
    {
     "topic": "decimals",
     "rule": "whole-number",
     "runs": 200,
-    "right": 0.17,
-    "wrongRule": 0.8,
-    "unclear": 0.17,
-    "secure": 0.03,
-    "questions": 6.18,
+    "right": 0.175,
+    "wrongRule": 0.82,
+    "unclear": 0.175,
+    "secure": 0.005,
+    "questions": 6.24,
     "interval": {
-     "low": 0.1243,
-     "high": 0.2282
+     "low": 0.1286,
+     "high": 0.2336
     },
     "mostNamed": {
      "rule": "longer-bigger",
-     "share": 0.8
+     "share": 0.82
     }
    },
    {
     "topic": "decimals",
     "rule": "longer-bigger",
     "runs": 200,
-    "right": 0.145,
-    "wrongRule": 0.855,
-    "unclear": 0.145,
-    "secure": 0,
-    "questions": 5.38,
+    "right": 0.105,
+    "wrongRule": 0.89,
+    "unclear": 0.105,
+    "secure": 0.005,
+    "questions": 5.33,
     "interval": {
-     "low": 0.1029,
-     "high": 0.2005
+     "low": 0.0697,
+     "high": 0.1552
     },
     "mostNamed": {
      "rule": "whole-number",
-     "share": 0.855
+     "share": 0.89
     }
    },
    {
     "topic": "decimals",
     "rule": "shorter-bigger",
     "runs": 200,
-    "right": 0.39,
-    "wrongRule": 0.45,
-    "unclear": 0.39,
-    "secure": 0.16,
-    "questions": 7.75,
+    "right": 0.45,
+    "wrongRule": 0.43,
+    "unclear": 0.45,
+    "secure": 0.12,
+    "questions": 7.95,
     "interval": {
-     "low": 0.3251,
-     "high": 0.4591
+     "low": 0.3826,
+     "high": 0.5192
     },
     "mostNamed": {
      "rule": "upside-down",
-     "share": 0.45
+     "share": 0.43
     }
    },
    {
     "topic": "decimals",
     "rule": "upside-down",
     "runs": 200,
-    "right": 0.285,
-    "wrongRule": 0.715,
-    "unclear": 0.285,
+    "right": 0.37,
+    "wrongRule": 0.63,
+    "unclear": 0.37,
     "secure": 0,
-    "questions": 6.23,
+    "questions": 6.37,
     "interval": {
-     "low": 0.2269,
-     "high": 0.3512
+     "low": 0.3061,
+     "high": 0.4388
     },
     "mostNamed": {
      "rule": "shorter-bigger",
-     "share": 0.715
+     "share": 0.63
     }
    },
    {
     "topic": "decimals",
     "rule": "money",
     "runs": 200,
-    "right": 0.065,
+    "right": 0.115,
     "wrongRule": 0,
-    "unclear": 0.065,
-    "secure": 0.935,
-    "questions": 5.66,
+    "unclear": 0.115,
+    "secure": 0.885,
+    "questions": 6.04,
     "interval": {
-     "low": 0.0384,
-     "high": 0.108
+     "low": 0.0779,
+     "high": 0.1666
     },
     "mostNamed": null
    },
@@ -1976,14 +1977,14 @@
     "topic": "equations",
     "rule": "divide-wrong-way",
     "runs": 200,
-    "right": 0.575,
+    "right": 0.61,
     "wrongRule": 0,
-    "unclear": 0.575,
-    "secure": 0.425,
-    "questions": 6.04,
+    "unclear": 0.61,
+    "secure": 0.39,
+    "questions": 6.17,
     "interval": {
-     "low": 0.5057,
-     "high": 0.6415
+     "low": 0.5409,
+     "high": 0.6749
     },
     "mostNamed": null
    }
@@ -1993,79 +1994,79 @@
   {
    "keeps": 1,
    "runs": 5200,
-   "right": 0.9802,
+   "right": 0.9812,
    "wrongRule": 0.0004,
-   "unclear": 0.0185,
-   "secure": 0.001,
+   "unclear": 0.0173,
+   "secure": 0.0012,
    "questions": 4.33,
    "interval": {
-    "low": 0.976,
-    "high": 0.9836
+    "low": 0.9771,
+    "high": 0.9845
    }
   },
   {
    "keeps": 0.9,
    "runs": 5200,
-   "right": 0.9423,
-   "wrongRule": 0.0106,
-   "unclear": 0.0312,
-   "secure": 0.016,
+   "right": 0.9454,
+   "wrongRule": 0.0065,
+   "unclear": 0.0323,
+   "secure": 0.0158,
    "questions": 4.68,
    "interval": {
-    "low": 0.9356,
-    "high": 0.9483
+    "low": 0.9389,
+    "high": 0.9512
    }
   },
   {
    "keeps": 0.8,
    "runs": 5200,
-   "right": 0.8604,
-   "wrongRule": 0.0148,
-   "unclear": 0.0667,
-   "secure": 0.0581,
-   "questions": 5.14,
+   "right": 0.84,
+   "wrongRule": 0.0181,
+   "unclear": 0.0896,
+   "secure": 0.0523,
+   "questions": 5.2,
    "interval": {
-    "low": 0.8507,
-    "high": 0.8695
+    "low": 0.8298,
+    "high": 0.8497
    }
   },
   {
    "keeps": 0.7,
    "runs": 5200,
-   "right": 0.7142,
-   "wrongRule": 0.0215,
-   "unclear": 0.1269,
-   "secure": 0.1373,
-   "questions": 5.56,
+   "right": 0.6979,
+   "wrongRule": 0.02,
+   "unclear": 0.1577,
+   "secure": 0.1244,
+   "questions": 5.64,
    "interval": {
-    "low": 0.7018,
-    "high": 0.7263
+    "low": 0.6853,
+    "high": 0.7102
    }
   },
   {
    "keeps": 0.6,
    "runs": 5200,
-   "right": 0.5352,
-   "wrongRule": 0.02,
-   "unclear": 0.2015,
-   "secure": 0.2433,
-   "questions": 5.98,
+   "right": 0.545,
+   "wrongRule": 0.0252,
+   "unclear": 0.2167,
+   "secure": 0.2131,
+   "questions": 5.94,
    "interval": {
-    "low": 0.5216,
-    "high": 0.5487
+    "low": 0.5314,
+    "high": 0.5585
    }
   },
   {
    "keeps": 0.5,
    "runs": 5200,
-   "right": 0.3619,
-   "wrongRule": 0.0192,
-   "unclear": 0.2356,
-   "secure": 0.3833,
-   "questions": 6.15,
+   "right": 0.3475,
+   "wrongRule": 0.0198,
+   "unclear": 0.2679,
+   "secure": 0.3648,
+   "questions": 6.23,
    "interval": {
-    "low": 0.349,
-    "high": 0.3751
+    "low": 0.3347,
+    "high": 0.3606
    }
   }
  ],
@@ -2073,66 +2074,66 @@
   {
    "topic": "fractions",
    "runs": 1000,
-   "right": 0.907,
-   "wrongRule": 0.093,
-   "unclear": 0.907,
+   "right": 0.909,
+   "wrongRule": 0.091,
+   "unclear": 0.909,
    "secure": 0,
-   "questions": 7.18,
+   "questions": 7.24,
    "interval": {
-    "low": 0.8874,
-    "high": 0.9235
+    "low": 0.8896,
+    "high": 0.9253
    }
   },
   {
    "topic": "subtraction",
    "runs": 1000,
-   "right": 0.886,
-   "wrongRule": 0.11,
-   "unclear": 0.886,
+   "right": 0.915,
+   "wrongRule": 0.081,
+   "unclear": 0.915,
    "secure": 0.004,
-   "questions": 6.96,
+   "questions": 6.79,
    "interval": {
-    "low": 0.8648,
-    "high": 0.9042
+    "low": 0.8961,
+    "high": 0.9307
    }
   },
   {
    "topic": "negatives",
    "runs": 1000,
-   "right": 0.587,
-   "wrongRule": 0.288,
-   "unclear": 0.587,
-   "secure": 0.125,
-   "questions": 6.86,
+   "right": 0.589,
+   "wrongRule": 0.313,
+   "unclear": 0.589,
+   "secure": 0.098,
+   "questions": 6.8,
    "interval": {
-    "low": 0.5562,
-    "high": 0.6171
+    "low": 0.5582,
+    "high": 0.6191
    }
   },
   {
    "topic": "decimals",
    "runs": 1000,
-   "right": 0.65,
-   "wrongRule": 0.245,
-   "unclear": 0.65,
-   "secure": 0.105,
-   "questions": 9.15,
+   "right": 0.665,
+   "wrongRule": 0.25,
+   "unclear": 0.665,
+   "secure": 0.085,
+   "questions": 9.12,
    "interval": {
-    "low": 0.6199,
-    "high": 0.6789
+    "low": 0.6352,
+    "high": 0.6936
    }
   },
   {
    "topic": "equations",
    "runs": 1000,
-   "right": 0.882,
-   "wrongRule": 0.118,
-   "unclear": 0.882,
+   "right": 0.898,
+   "wrongRule": 0.102,
+   "unclear": 0.898,
    "secure": 0,
-   "questions": 6.67,
+   "questions": 6.66,
    "interval": {
-    "low": 0.8605,
-    "high": 0.9005
+    "low": 0.8777,
+    "high": 0.9153
    }
   }
  ]

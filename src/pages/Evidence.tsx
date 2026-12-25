@@ -22,14 +22,14 @@ export function Evidence() {
     <>
       <h1>Does it work?</h1>
       <p className="lead">On simulated students, mostly yes, with limits set out below. It has not been tried with real students yet.</p>
-      <p>Each simulated student follows one rule and sometimes slips, usually by a near miss such as being one out or losing a sign. The app is not told how often they slip or how. {data.students.toLocaleString('en-GB')} simulated checks were run for the main results, from a fixed seed so anyone can repeat them.</p>
+      <p>Each simulated student follows one of the app's own rules, or the correct method, and sometimes slips by a near miss such as being one out or losing a sign. That makes this a test of the method, not of how real students think. The app always assumes 1 slip in 10 and is not told the real rate. {(data.students / 2).toLocaleString('en-GB')} simulated checks were run for the tables below, from a fixed seed so anyone can repeat them.</p>
 
       <h2>Choosing the question matters</h2>
       <p>After three questions, the best guess is right for {pc(third.adaptive)} of simulated students when the app picks the questions, and {pc(third.random)} when they are drawn at random from the same set.</p>
       <Curve />
 
       <h2>Finding the rule</h2>
-      <p>In a full check the app keeps asking until it is sure, and tries to prove itself wrong first. When students slip on 1 answer in 10, it names the right rule for {pc(typical.adaptive.right)} of them after {typical.adaptive.questions.toFixed(1)} questions on average. As students get more careless it says “I cannot tell” more often. It very rarely names the wrong rule.</p>
+      <p>In a full check the app keeps asking until it is sure, and tries to prove itself wrong first. When students slip on 1 answer in 10, it names the right rule for {pc(typical.adaptive.right)} of them after {typical.adaptive.questions.toFixed(1)} questions on average. As students get more careless it says “I cannot tell” more often. It very rarely names the wrong rule, as long as the student really does follow one rule that the app knows. The harder cases are further down.</p>
       <Numbers caption="Simulated students who hold a misrule" head={['How often they slip', 'Right rule named', 'Wrong rule named', 'Could not tell', 'Called secure', 'Questions']}
         rows={data.bySlip.map(s => [s.slip ? pc(s.slip) : 'Never', pc(s.adaptive.right), pc(s.adaptive.wrongRule), pc(s.adaptive.unclear), pc(s.adaptive.secure), s.adaptive.questions.toFixed(1)])} />
       <Numbers caption="By topic, slipping on 1 answer in 10" head={['Topic', 'Right rule named', 'Wrong rule named', 'Questions', 'Printed worksheet']}
@@ -59,14 +59,14 @@ export function Evidence() {
       </details>
       <p style={{ marginTop: 'var(--sq)' }}>Two more hard cases:</p>
       <ul className="plain-list">
-        <li>Students who use their misrule only 7 times in 10 were diagnosed {pc(waver.right)} of the time. Real students do waver, so expect results nearer to this than to the first table.</li>
+        <li>Students who use their misrule only 7 times in 10, and slip on 1 answer in 20, were diagnosed {pc(waver.right)} of the time. {pc(waver.secure)} were wrongly called secure. Real students do waver, and we do not know how often.</li>
         <li>Students who pick a different wrong rule for every question should never be given one. They were, {pc(Math.min(...hopRange))} to {pc(Math.max(...hopRange))} of the time depending on the topic.</li>
       </ul>
 
       <h2>What this does not show</h2>
       <ul className="plain-list">
         <li>Whether real students follow these rules as neatly. In VanLehn's subtraction data, about 4 in 10 students who made errors had a rule that could be diagnosed. Many of the rest did not.</li>
-        <li>Whether a rule found today is still there next week. The same research found that rules often change between tests. That is why the app says “your answers today fit this rule”.</li>
+        <li>Whether a rule found today is still there next week. The same research found that rules often change between tests. That is why the app says “your answers today fit one rule”.</li>
         <li>Whether seeing the contradiction helps students learn. Similar teaching has helped in some studies and depended on the teacher in others.</li>
       </ul>
       <p>The next step is a small classroom trial, described in the project write-up: compare the app's diagnosis with a teacher's interview of the same student, then recheck two weeks later.</p>

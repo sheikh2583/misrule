@@ -129,7 +129,7 @@ blockquote.big { font-size: 34px; line-height: calc(var(--sq) * 2); margin: var(
 .desk-sum .hint { margin-top: var(--sq); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .chip { background: #fff; border: 1.5px solid var(--ink); border-radius: 6px; font-size: 23px; min-width: 56px; min-height: 52px; padding: 3px 14px 0; }
-.chip[aria-pressed='true'] { background: var(--mark); }
+.chip[aria-pressed='true'], .choice[aria-pressed='true'] { background: var(--mark); }
 .found { margin-top: var(--sq); }
 .found .working { margin-top: 6px; }
 .found .columns { margin: 8px 0; }
@@ -271,7 +271,7 @@ table { border-collapse: collapse; background: #fff; }
   body, .page { background: #fff; }
   .book, .page { padding: 0; max-width: none; }
   .cover, .screen, .skip { display: none; }
-  body[data-print='sheet'] .print-sheet, body[data-print='key'] .print-key { display: block; }
+  body:not([data-print]) .print-sheet, body[data-print='sheet'] .print-sheet, body[data-print='key'] .print-key { display: block; }
   .print h1 { font-size: 24pt; }
   .print-fields { display: flex; gap: 10px; margin: 8mm 0; }
   .print-fields i { flex: 1; border-bottom: 1px solid #000; margin-right: 10mm; }

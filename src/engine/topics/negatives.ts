@@ -27,7 +27,7 @@ const misrules: Rule<P>[] = [
   {
     id: 'swap-round',
     name: 'Turns the subtraction round so it can be done',
-    says: "You can't take 8 from 3, so do 8 take away 3.",
+    says: "You can't take a big number from a small one, so swap them round.",
     tempting: 'Before negative numbers, every subtraction had the bigger number first. Swapping them looks like tidying up.',
     teach: 'Use a thermometer: 3 degrees, then a drop of 8. Compare it with 8 degrees and a drop of 3, and ask if they end in the same place.',
     applies: p => p.op === '-' && p.a >= 0 && p.b > p.a,
@@ -36,7 +36,7 @@ const misrules: Rule<P>[] = [
   {
     id: 'two-minuses-plus',
     name: 'Turns any two minus signs into a plus',
-    says: 'Two minuses make a plus.',
+    says: 'Two minus signs always make a plus.',
     tempting: 'The slogan is true when a negative number is taken away or two negatives are multiplied. It gets used whenever two minus signs are in sight.',
     teach: 'Drop the slogan for now. Sort questions into "moving down" and "moving up" on a number line before working any of them out.',
     applies: p => p.a < 0 && ((p.op === '-' && p.b > 0) || (p.op === '+' && p.b < 0)),
@@ -49,7 +49,7 @@ const misrules: Rule<P>[] = [
     tempting: 'Two signs in a row look like a printing quirk, and the first one already tells you what to do.',
     teach: 'Continue a pattern: 5 − 2, 5 − 1, 5 − 0, 5 − (−1). Ask what each answer does as the number taken away shrinks.',
     applies: p => p.b < 0,
-    solve: p => { const n = calc(p.a, p.op, -p.b); return done(n, [`Leave out the brackets: ${int(p.a)} ${p.op === '+' ? '+' : '−'} ${-p.b}`, `= ${int(n)}`], 0); },
+    solve: p => { const n = calc(p.a, p.op, -p.b); return done(n, [`Leave out the sign in the brackets: ${int(p.a)} ${p.op === '+' ? '+' : '−'} ${-p.b}`, `= ${int(n)}`], 0); },
   },
   {
     id: 'minus-outside',
@@ -62,10 +62,11 @@ const misrules: Rule<P>[] = [
   },
   {
     id: 'drop-all-signs',
-    name: 'Ignores every minus sign on the numbers',
-    says: 'Just use the numbers and forget the minus signs.',
+    name: 'Ignores the minus signs and takes the small number from the big one',
+    says: 'Forget the minus signs. Add, or take the small number from the big one.',
     tempting: 'Size is the part of a number that is easy to see, and counting has only ever used size.',
     teach: 'Go back to what −3 means before any calculating: order a set of positive and negative numbers, then place them on a line.',
+    breakWith: { topic: 'negatives', a: -2, op: '-', b: 3 },
     applies: p => p.a < 0 || p.b < 0 || (p.op === '-' && p.b > p.a),
     solve: p => {
       const x = Math.abs(p.a), y = Math.abs(p.b);

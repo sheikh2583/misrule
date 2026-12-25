@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { applyRule, CORRECT, findRule, fitOf, recheckQuestions, ruleBreaker, sameAnswer, type AnyTopic, type Response, type RuleId, type Verdict } from '../engine';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { applyRule, CORRECT, findRule, fitOf, recheckQuestions, ruleBreaker, sameAnswer, type AnyTopic, type Problem, type Response, type RuleId, type Verdict } from '../engine';
 import { AnswerBox } from './AnswerBox';
 import { Maths, StepHeading, Working } from './Maths';
 import { Picture } from './Picture';
@@ -33,9 +33,12 @@ export function Lesson({ topic, ruleId, seen, onRestart, intro }: { topic: AnyTo
   const [stage, setStage] = useState<Stage>('found');
   const [reply, setReply] = useState<'no' | 'yes' | null>(null);
   const [again, setAgain] = useState<Response[]>([]);
+  const [tried, setTried] = useState<Problem[]>([]);
+  const outcome = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (reply) outcome.current?.focus(); }, [reply]);
   const rule = findRule(topic, ruleId);
   const breaker = useMemo(() => ruleBreaker(topic, ruleId), [topic, ruleId]);
-  const fresh = useMemo(() => recheckQuestions(topic, ruleId, [...seen.map(r => r.problem), breaker.problem]), [topic, ruleId, seen, breaker]);
+  const fresh = useMemo(() => recheckQuestions(topic, ruleId, [...seen.map(r => r.problem), breaker.problem, ...tried]), [topic, ruleId, seen, breaker, tried]);
 
   if (stage === 'found') {
     const matches = seen.filter(r => fitOf(topic, ruleId, r) === 'match').length;
@@ -72,8 +75,8 @@ export function Lesson({ topic, ruleId, seen, onRestart, intro }: { topic: AnyTo
           </div>
         )}
         {reply && (
-          <div className="clash" role="status">
-            <h2>{reply === 'no' ? 'You spotted it' : 'Look again'}</h2>
+          <div className="clash">
+            <h2 ref={outcome} tabIndex={-1}>{reply === 'no' ? 'You spotted it' : 'Look again'}</h2>
             <p>{<Maths>{breaker.claim}</Maths>}</p>
             <p><strong><Maths>{breaker.because}</Maths></strong> So the rule cannot be right, even though it feels right.</p>
             <button className="button" onClick={() => setStage('method')}>Show me what works</button>
@@ -125,7 +128,7 @@ export function Lesson({ topic, ruleId, seen, onRestart, intro }: { topic: AnyTo
       </p>
       <EvidenceList topic={topic} ruleId={still ? ruleId : undefined} seen={again} />
       <div className="row">
-        {right < again.length && <button className="button" onClick={() => { setAgain([]); setStage('method'); }}>See the method again</button>}
+        {right < again.length && <button className="button" onClick={() => { setTried([...tried, ...again.map(r => r.problem)]); setAgain([]); setStage('method'); }}>See the method again</button>}
         <button className={`button${right < again.length ? ' plain' : ''}`} onClick={onRestart}>Choose another topic</button>
       </div>
     </>
@@ -141,7 +144,7 @@ export function NoRule({ topic, verdict, seen, onRestart, intro }: { topic: AnyT
       {intro}
       <StepHeading>{verdict.kind === 'secure' ? 'Your method works' : 'I cannot tell yet'}</StepHeading>
       {verdict.kind === 'secure'
-        ? <p>{allRight ? 'Every answer is right, including questions chosen to catch each faulty rule.' : 'Nearly every answer is right, and the wrong ones do not follow a rule. They look like slips.'}</p>
+        ? <p>{allRight ? 'Every answer is right, including questions chosen to catch each faulty rule.' : 'Nearly every answer is right, and too few of the others match any one rule to call it a pattern. They are probably slips.'}</p>
         : (
           <>
             <p>Your answers do not follow any one rule closely enough to name it. That could mean slips, a mix of methods, or a rule this app has not met. Guessing would not help you.</p>

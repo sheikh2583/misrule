@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ALL_TOPICS, assess, getTopic, nextQuestion, seeded, type Response, type TopicId } from '../engine';
+import { ALL_TOPICS, assess, getTopic, nextQuestion, seeded, type Problem, type Response, type TopicId } from '../engine';
 import { AnswerBox } from '../ui/AnswerBox';
 import { Lesson, NoRule } from '../ui/Lesson';
 import { StepHeading } from '../ui/Maths';
@@ -32,7 +32,8 @@ function Run({ topicId, carried }: { topicId: TopicId; carried: boolean }) {
   const [seen, setSeen] = useState<Response[]>(() => (carried && handOver.current?.problem.topic === topicId ? [handOver.current] : []));
   const [random] = useState(() => seeded(Math.floor(Math.random() * 2 ** 31)));
   const verdict = useMemo(() => assess(topic, seen), [topic, seen]);
-  const question = useMemo(() => (verdict.done ? null : nextQuestion(topic, seen, random)), [topic, seen, verdict, random]);
+  const [redo, setRedo] = useState<Problem | null>(null);
+  const question = useMemo(() => (verdict.done ? null : redo ?? nextQuestion(topic, seen, random)?.problem ?? null), [topic, seen, verdict, random, redo]);
 
   if (verdict.kind === 'misrule') return <Lesson topic={topic} ruleId={verdict.ruleId!} seen={seen} onRestart={() => go('check')} />;
   if (!question) return <NoRule topic={topic} verdict={verdict} seen={seen} onRestart={() => go('check')} />;
@@ -40,8 +41,8 @@ function Run({ topicId, carried }: { topicId: TopicId; carried: boolean }) {
     <>
       <StepHeading key={seen.length} first={seen.length === 0}>{topic.title}, question {seen.length + 1}</StepHeading>
       <p>{topic.ask} {seen.length === 0 && 'Use your usual method, even if you are not sure of it.'}</p>
-      <AnswerBox key={topic.text(question.problem)} topic={topic} problem={question.problem} focus submit="Next" onAnswer={answer => setSeen([...seen, { problem: question.problem, answer }])} />
-      {seen.length > 0 && <button className="link" onClick={() => setSeen(seen.slice(0, -1))}>Go back one question</button>}
+      <AnswerBox key={topic.text(question)} topic={topic} problem={question} focus submit="Next" onAnswer={answer => { setSeen([...seen, { problem: question, answer }]); setRedo(null); }} />
+      {seen.length > 0 && <button className="link" onClick={() => { setRedo(seen[seen.length - 1].problem); setSeen(seen.slice(0, -1)); }}>Go back one question</button>}
       <p className="hint">You will see how you did at the end. There are {topic.maxQuestions} questions at most.</p>
     </>
   );

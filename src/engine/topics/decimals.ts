@@ -58,7 +58,7 @@ const misrules: Rule<P>[] = [
     applies: p => needsDecimals(p) && tail(p.left).length !== tail(p.right).length,
     solve(p) {
       const l = tail(p.left).length, r = tail(p.right).length;
-      return done(p, sideOf(l - r), [`${p.left} has ${l} after the point, ${p.right} has ${r}`], 0);
+      return done(p, sideOf(l - r), [`${p.left} has ${l} after the point, ${p.right} has ${r}`], 1);
     },
   },
   {
@@ -70,7 +70,7 @@ const misrules: Rule<P>[] = [
     applies: p => needsDecimals(p) && tail(p.left).length !== tail(p.right).length,
     solve(p) {
       const l = tail(p.left).length, r = tail(p.right).length;
-      return done(p, sideOf(r - l), [`${l < r ? p.left : p.right} is in ${UNITS[Math.min(l, r)]}, ${l < r ? p.right : p.left} is in ${UNITS[Math.max(l, r)]}`, `${UNITS[Math.min(l, r)][0].toUpperCase()}${UNITS[Math.min(l, r)].slice(1)} are bigger pieces`], 1);
+      return done(p, sideOf(r - l), [`${l < r ? p.left : p.right} is in ${UNITS[Math.min(l, r)]}, ${l < r ? p.right : p.left} is in ${UNITS[Math.max(l, r)]}`, `${UNITS[Math.min(l, r)][0].toUpperCase()}${UNITS[Math.min(l, r)].slice(1)} are bigger pieces`], 2);
     },
   },
   {
@@ -119,6 +119,7 @@ export const decimals: Topic<P> = {
   misrules,
   pool,
   breakers: [d('0.9', '0.10'), d('0.01', '0.9'), d('0.1', '0.95'), d('0.1', '0.9'), d('0.019', '0.01')],
+  spares: [d('0.86', '0.864'), d('0.305', '0.30'), d('0.923', '0.927'), d('0.14', '0.148'), d('0.561', '0.56'), d('0.782', '0.789')],
   family(p) {
     const l = tail(p.left), r = tail(p.right);
     if (!needsDecimals(p)) return 'whole parts differ';

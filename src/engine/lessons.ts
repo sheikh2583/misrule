@@ -7,7 +7,8 @@ export interface Breaker<P extends Problem = Problem> extends Clash { problem: P
 /** The question where this misrule gives its most plainly impossible answer. */
 export function ruleBreaker<P extends Problem>(t: Topic<P>, ruleId: RuleId): Breaker<P> {
   let best: Breaker<P> | null = null;
-  for (const problem of [...t.breakers, ...t.pool]) {
+  const chosen = t.misrules.find(r => r.id === ruleId)?.breakWith;
+  for (const problem of chosen ? [chosen] : [...t.breakers, ...t.pool]) {
     const theirs = applyRule(t, ruleId, problem), right = applyRule(t, CORRECT, problem);
     if (!theirs || !right) continue;
     const c = t.clash(problem, theirs.answer, right.answer);
@@ -22,12 +23,14 @@ const wrongUnder = <P extends Problem>(t: Topic<P>, id: RuleId, p: P) => {
   return !!w && !sameAnswer(w.answer, applyRule(t, CORRECT, p)!.answer);
 };
 
-/** Unseen questions that the misrule gets wrong, spread from easy to hard. */
+/** Questions that the misrule gets wrong, spread from easy to hard. Only repeats one when new ones run out. */
 export function recheckQuestions<P extends Problem>(t: Topic<P>, ruleId: RuleId, used: P[], count = 3): P[] {
   const seen = new Set(used.map(t.text));
-  const fresh = t.pool.filter(p => !seen.has(t.text(p)) && wrongUnder(t, ruleId, p));
+  const usable = [...t.pool, ...(t.spares ?? [])].filter(p => wrongUnder(t, ruleId, p));
+  const fresh = usable.filter(p => !seen.has(t.text(p)));
+  if (fresh.length <= count) return [...fresh, ...usable.filter(p => !fresh.includes(p))].slice(0, count);
   const gap = fresh.length / count;
-  return fresh.length <= count ? fresh : Array.from({ length: count }, (_, i) => fresh[Math.floor(i * gap)]);
+  return Array.from({ length: count }, (_, i) => fresh[Math.floor(i * gap)]);
 }
 
 const sheets = new WeakMap<object, Problem[]>();

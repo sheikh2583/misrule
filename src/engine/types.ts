@@ -43,6 +43,8 @@ export interface Rule<P extends Problem = Problem> {
   applies: (p: P) => boolean;
   /** Null when the rule cannot be carried through. */
   solve: (p: P) => Worked | null;
+  /** The question to test this rule with, when the most dramatic one would not suit its wording. */
+  breakWith?: P;
 }
 
 export interface Clash {
@@ -62,6 +64,8 @@ export interface Topic<P extends Problem = Problem> {
   pool: P[];
   /** The kind of question this is, so a worksheet can mix kinds. */
   family: (p: P) => string;
+  /** Extra questions kept back for checking again after the lesson. */
+  spares?: P[];
   /** Extra simple problems that are good for showing a contradiction. */
   breakers: P[];
   text: (p: P) => string;

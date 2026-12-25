@@ -22,6 +22,8 @@ export const SETTINGS = {
   minNaming: 4,
   /** Questions needed before the app says "secure" or "I do not know". */
   minQuestions: 5,
+  /** Share of answers that must be right before the app says "secure". */
+  minRight: 0.75,
 } as const;
 
 export const CORRECT = 'correct';
@@ -85,7 +87,7 @@ const keyFor = (t: AnyTopic, id: RuleId, p: Problem) => keysFor(t, p)[id];
 function chance(t: AnyTopic, id: RuleId, p: Problem, key: string, rightKey: string | null): number {
   if (id === UNKNOWN) {
     if (t.spread <= 3) return 1 / t.spread;
-    return key === rightKey ? SETTINGS.unknownRight : (1 - SETTINGS.unknownRight) / t.spread;
+    return key === rightKey ? SETTINGS.unknownRight : (1 - SETTINGS.unknownRight) / (t.spread - 1);
   }
   const own = keyFor(t, id, p);
   if (own === null) return 1 / t.spread;
@@ -144,7 +146,8 @@ export function assess(t: AnyTopic, seen: Response[], opts: { final?: boolean } 
   if (top && top.p >= SETTINGS.sure && explains && (opts.final || (seen.length >= SETTINGS.minNaming && limitsTested(t, top.id, seen)))) return { ...base, kind: 'misrule', ruleId: top.id, done: true };
   const last = opts.final || seen.length >= t.maxQuestions;
   if (seen.length >= SETTINGS.minQuestions || last) {
-    if (belief[CORRECT] >= SETTINGS.sure) return { ...base, kind: 'secure', done: true };
+    const enough = seen.length >= SETTINGS.minQuestions && wrong <= (1 - SETTINGS.minRight) * seen.length;
+    if (belief[CORRECT] >= SETTINGS.sure && enough) return { ...base, kind: 'secure', done: true };
     if (belief[UNKNOWN] >= SETTINGS.sure) return { ...base, kind: 'unclear', done: true };
   }
   return last ? { ...base, kind: 'unclear', done: true } : { ...base, kind: 'asking', done: false };

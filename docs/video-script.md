@@ -13,5 +13,5 @@ About 290 words of speech. Record at 1280 × 720. Every number on screen comes f
 | 1:08 | Test this rule. 100 − 99 = 199 and the bars | Now they try their own rule on one more. One hundred take away ninety-nine is one hundred and ninety-nine. They took something away and ended up with more. That is hard to argue with. |
 | 1:22 | Show me what works | Then the two methods side by side, and new questions to check. |
 | 1:28 | Class page, made-up class, groups | For teachers: print one worksheet, paste in the answers, and see who needs which lesson. These names are made up. |
-| 1:40 | Evidence page, "Where it goes wrong" | On simulated students, it named the right rule VIDEOFOUND of the time when one answer in ten was a slip. It struggles when a student's rule is not one it knows, and we show that too. |
+| 1:40 | Evidence page, "Where it goes wrong" | On simulated students, it named the right rule about 93 percent of the time when one answer in ten was a slip. It struggles when a student's rule is not one it knows, and we show that too. |
 | 1:52 | "What this does not show", then the Start page | Next comes a trial with real students. Misrule: find out why, not just what. |

@@ -101,7 +101,7 @@ const misrules: Rule<P>[] = [
   }),
   rule('no-payback', {
     name: 'Borrows ten but never takes it from the next column',
-    says: 'If the top digit is too small, add ten to it.',
+    says: 'If the top digit is too small, add ten to it. Nothing else has to change.',
     tempting: 'The ten gets written next to the digit, so the step feels finished. The other half happens in a different column.',
     teach: 'Trade one ten-stick for ten ones by hand, and record both changes each time. Ask where the ten came from.',
   }),
@@ -113,7 +113,7 @@ const misrules: Rule<P>[] = [
   }),
   rule('jump-over-zero', {
     name: 'Skips the 0 and borrows from the column after it',
-    says: 'If the next digit is 0, borrow from the one after it.',
+    says: 'If the next digit is 0, leave it as 0 and borrow from the one after it.',
     tempting: 'They know a zero cannot lend and look further left, which is right. They miss that the zero turns into nine on the way.',
     teach: 'Trade a hundred for ten tens first, then a ten for ten ones, and write both trades. Compare with going straight from hundreds to ones.',
   }),
@@ -125,7 +125,7 @@ const misrules: Rule<P>[] = [
   }),
   rule('zero-to-nine', {
     name: 'Turns the 0 into 9 but does not carry on to the next column',
-    says: 'When I borrow from a 0, it turns into 9.',
+    says: 'When I borrow from a 0, it turns into 9. Nothing else has to change.',
     tempting: 'The 9 is correct and well remembered. The reason for it, a borrow from further left, has been forgotten.',
     teach: 'Ask where the nine came from. Trade a hundred for ten tens with blocks, use one of the tens, and count the nine that are left.',
   }),

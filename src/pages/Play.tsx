@@ -74,7 +74,7 @@ function Act({ topicId, role, onLeave }: { topicId: TopicId; role: RuleId; onLea
       </div>
       <div className="split">
         <div>
-          <StepHeading key={seen.length} first={seen.length === 0}>Question {seen.length + 1}</StepHeading>
+          <StepHeading key={seen.length} first={auto || seen.length === 0}>Question {seen.length + 1}</StepHeading>
           <p>{topic.ask}</p>
           <AnswerBox key={topic.text(question.problem)} topic={topic} problem={question.problem} focus={!auto} submit="Next" onAnswer={answer} />
           {mine && (
