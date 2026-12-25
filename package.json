@@ -1,0 +1,32 @@
+{
+  "name": "misrule",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Works out why a student gets maths wrong by finding the faulty rule behind the answers.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "vite-node eval/run.ts"
+  },
+  "dependencies": {
+    "@fontsource/andika": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2"
+  }
+}
