@@ -68,7 +68,7 @@ nav a[aria-current] { background: var(--paper); color: var(--text); font-weight:
 .button.plain { background: var(--paper); color: var(--cover); }
 .button.plain:hover { background: #e9f3ef; }
 .button.plain[aria-pressed='true'] { background: var(--mark); }
-.link { background: var(--paper); border: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; min-height: 44px; }
+.link { background: var(--paper); border: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; min-width: 44px; min-height: 44px; }
 .topics { border: 0; display: flex; flex-wrap: wrap; gap: 0 26px; }
 .topics legend { font-weight: 700; padding: 0; }
 .topics label { position: relative; padding: 8px 0; min-height: 44px; cursor: pointer; color: var(--ink); }
@@ -94,7 +94,11 @@ blockquote.big { font-size: 34px; line-height: calc(var(--sq) * 2); margin: var(
 .frac-input { display: inline-grid; gap: 7px; position: relative; }
 .frac-input::after { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; height: 3px; margin-top: -1.5px; background: var(--ink); }
 .frac-input .write { width: 2.2em; }
-.sign { font-family: 'Andika', sans-serif; font-size: 18px; min-width: 52px; min-height: 48px; background: #fff; border: 2px solid var(--pencil); border-radius: 6px; color: var(--text); }
+.sign { font-family: 'Andika', sans-serif; font-size: 18px; line-height: 27px; min-width: 52px; min-height: 48px; padding: 0 6px; background: #fff; border: 2px solid var(--pencil); border-radius: 6px; color: var(--text); }
+.sign.over i { display: block; width: 14px; height: 27px; margin: 0 auto; background: linear-gradient(var(--text), var(--text)) center / 100% 2px no-repeat; position: relative; }
+.sign.over i::before, .sign.over i::after { content: ''; position: absolute; left: 2px; width: 10px; height: 10px; border: 1.5px solid var(--text); border-radius: 1px; }
+.sign.over i::before { top: 0; }
+.sign.over i::after { bottom: 0; }
 .choices { display: flex; flex-wrap: wrap; gap: 12px; }
 .choice { background: #fff; border: 2px solid var(--ink); border-radius: 6px; font-size: 24px; line-height: 32px; padding: 9px 18px 5px; min-height: 52px; }
 .choice:hover, .chip:hover { background: #eef3fd; }
@@ -137,7 +141,7 @@ blockquote.big { font-size: 34px; line-height: calc(var(--sq) * 2); margin: var(
 .next .button { margin-top: 14px; }
 .contents { max-width: 860px; }
 .contents li { display: grid; grid-template-columns: 250px 1fr; gap: 0 var(--sq); padding: 6px 0; border-bottom: 1px solid var(--pencil); }
-.contents a { font-weight: 700; font-size: 20px; padding: 9px 0 7px; }
+.contents a { font-weight: 700; font-size: 20px; padding: 9px 0 7px; min-height: 44px; }
 .contents li > span { padding-top: 9px; }
 
 /* Lesson */
@@ -209,7 +213,9 @@ table { border-collapse: collapse; background: #fff; }
 .numbers caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
 .numbers.rules-table th, .numbers.rules-table td { text-align: left; }
 .rules-table small { display: block; color: var(--pencil); font-size: 15px; line-height: 21px; }
-.rules-table a { display: inline-block; min-width: 26px; padding: 2px 4px; }
+.rules-table a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.sources a { padding: 9px 0; }
+.rules-table td:last-child { padding-top: 0; padding-bottom: 0; }
 .sources li:focus { background: var(--mark); outline: none; }
 .stacks { max-width: 860px; margin: 10px 0 var(--sq); }
 .numbers { width: 100%; max-width: 860px; margin-top: 14px; }
@@ -256,6 +262,7 @@ table { border-collapse: collapse; background: #fff; }
   .lead { font-size: 18px; }
   .sum, .desk .sum { font-size: 42px; line-height: 60px; min-height: 0; margin: 12px 0; gap: 4px 11px; }
   .write { font-size: 34px; }
+  .sum > .write { width: 2.9em; }
   .topics { gap: 0 20px; }
   blockquote.big { font-size: 27px; line-height: 38px; }
   .evidence li { grid-template-columns: 1fr 1fr; padding: 9px 0; }
@@ -263,6 +270,18 @@ table { border-collapse: collapse; background: #fff; }
   .group h3 { display: block; }
   .count { display: block; }
   .numbers th, .numbers td { padding: 6px 7px; font-size: 15px; }
+}
+/* A phone on its side, where a keyboard leaves room for little more than one line: put the button beside the answer. */
+@media (max-height: 500px) and (min-width: 621px) {
+  .question { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 28px; }
+  .question > .sum:has(+ .sum), .question > .error { flex-basis: 100%; }
+  .question > .error { order: 1; }
+  .question > .sum { margin: 0; min-height: 0; line-height: 64px; }
+  .question > .button { margin: 0 0 8px; }
+}
+/* Room to scroll the question clear of an on-screen keyboard. Always there, so nothing jumps when it closes. */
+@media (pointer: coarse) and (max-width: 940px) {
+  .page:has(.question > .button) { padding-bottom: 46vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
