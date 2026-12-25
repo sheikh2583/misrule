@@ -1,6 +1,6 @@
 import { sameAnswer } from './answers';
 import { applyRule, CORRECT, rulesOf } from './model';
-import type { Clash, Problem, RuleId, Topic, Worked } from './types';
+import type { Answer, Clash, Problem, RuleId, Topic, Worked } from './types';
 
 export interface Breaker<P extends Problem = Problem> extends Clash { problem: P; theirs: Worked; right: Worked }
 
@@ -16,6 +16,31 @@ export function ruleBreaker<P extends Problem>(t: Topic<P>, ruleId: RuleId): Bre
   }
   if (!best) throw new Error(`No contradiction found for ${ruleId}`);
   return best;
+}
+
+export interface Attempt {
+  /** 'rule': what their rule gives. 'right': the right answer. 'other': neither. 'shown': they asked to see it. */
+  kind: 'rule' | 'right' | 'other' | 'shown';
+  /** The answer to draw, and whether the student gave it themselves. */
+  drawn: Answer;
+  yours: boolean;
+  claim: string;
+  because: string;
+}
+
+/**
+ * The student has used their rule on the rule-breaking question. If what they wrote is plainly impossible,
+ * the contradiction is their own. Otherwise the rule's answer is shown, and is never called theirs.
+ */
+export function tryRule<P extends Problem>(t: Topic<P>, ruleId: RuleId, answer: Answer | null): Attempt {
+  const b = ruleBreaker(t, ruleId);
+  const kind = !answer ? 'shown' : sameAnswer(answer, b.right.answer) ? 'right' : sameAnswer(answer, b.theirs.answer) ? 'rule' : 'other';
+  if (answer && (kind === 'rule' || kind === 'other')) {
+    const c = t.clash(b.problem, answer, b.right.answer);
+    if (c.claim) return { kind, drawn: answer, yours: true, claim: c.claim, because: c.because };
+  }
+  const others = (s: string) => s.replace(/Your answer/g, "The rule's answer").replace(/your answer/g, "the rule's answer");
+  return { kind, drawn: b.theirs.answer, yours: false, claim: others(b.claim), because: others(b.because) };
 }
 
 const wrongUnder = <P extends Problem>(t: Topic<P>, id: RuleId, p: P) => {

@@ -21,8 +21,8 @@ export function Evidence() {
   return (
     <>
       <h1>Does it work?</h1>
-      <p className="lead">On simulated students, mostly yes, with limits set out below. It has not been tried with real students yet.</p>
-      <p>Each simulated student follows one of the app's own rules, or the correct method, and sometimes slips by a near miss such as being one out or losing a sign. That makes this a test of the method, not of how real students think. The app always assumes 1 slip in 10 and is not told the real rate. {(data.students / 2).toLocaleString('en-GB')} simulated checks were run for the tables below, from a fixed seed so anyone can repeat them.</p>
+      <p className="lead">On simulated students using a rule it knows, it names the right one {pc(typical.adaptive.right)} of the time and a wrong one {pc(typical.adaptive.wrongRule)}. Real students are next.</p>
+      <p>That is when they slip on 1 answer in 10. Each simulated student follows one of the app's own rules, or the correct method, and sometimes slips by a near miss such as being one out or losing a sign. That makes this a test of the method, not of how real students think. The app always assumes 1 slip in 10 and is not told the real rate. {(data.students / 2).toLocaleString('en-GB')} simulated checks were run for the tables below, from a fixed seed so anyone can repeat them.</p>
 
       <h2>Choosing the question matters</h2>
       <p>After three questions, the best guess is right for {pc(third.adaptive)} of simulated students when the app picks the questions, and {pc(third.random)} when they are drawn at random from the same set.</p>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { applyRule, CORRECT, findRule, fitOf, recheckQuestions, ruleBreaker, sameAnswer, type AnyTopic, type Problem, type Response, type RuleId, type Verdict } from '../engine';
+import { applyRule, CORRECT, findRule, fitOf, recheckQuestions, ruleBreaker, sameAnswer, tryRule, type AnyTopic, type Attempt, type Problem, type Response, type RuleId, type Verdict } from '../engine';
 import { AnswerBox } from './AnswerBox';
 import { Maths, StepHeading, Working } from './Maths';
 import { Picture } from './Picture';
@@ -31,6 +31,8 @@ type Stage = 'found' | 'test' | 'method' | 'recheck' | 'end';
 /** From a named rule to a contradiction, the correct method, and three fresh questions. */
 export function Lesson({ topic, ruleId, seen, onRestart, intro }: { topic: AnyTopic; ruleId: RuleId; seen: Response[]; onRestart: () => void; intro?: React.ReactNode }) {
   const [stage, setStage] = useState<Stage>('found');
+  const [draft, setDraft] = useState('');
+  const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [reply, setReply] = useState<'no' | 'yes' | null>(null);
   const [again, setAgain] = useState<Response[]>([]);
   const [tried, setTried] = useState<Problem[]>([]);
@@ -55,30 +57,49 @@ export function Lesson({ topic, ruleId, seen, onRestart, intro }: { topic: AnyTo
     );
   }
 
-  if (stage === 'test') {
+  if (stage === 'test' && !attempt) {
     return (
       <>
-        <StepHeading>Try your rule on this one</StepHeading>
+        <StepHeading key="ask">Use your rule on this one</StepHeading>
+        <blockquote>{rule.says}</blockquote>
+        <p className="hint">Do exactly what the rule says, even if the answer looks odd.</p>
+        <AnswerBox topic={topic} problem={breaker.problem} submit="See what happens" start={draft} onAnswer={a => { setDraft(a.kind === 'num' ? a.shown : ''); setAttempt(tryRule(topic, ruleId, a)); }} />
+        <button className="link" onClick={() => setAttempt(tryRule(topic, ruleId, null))}>I'm not sure what it gives</button>
+      </>
+    );
+  }
+
+  if (stage === 'test' && attempt) {
+    const { kind, yours, drawn } = attempt;
+    const wrote = <strong className="hand"><Maths>{topic.answerText(drawn, breaker.problem)}</Maths></strong>;
+    const asking = kind !== 'right' && !reply;
+    return (
+      <>
+        <StepHeading key="look">{kind === 'right' ? 'That is the right answer' : yours ? 'Now look at your answer' : kind === 'other' ? 'That is not what your rule gives' : 'This is what your rule gives'}</StepHeading>
+        {kind === 'right' && <p>Well done. You worked this one out without the rule, so part of you already does it another way. Here is what the old rule would have given.</p>}
+        {kind === 'other' && !yours && <p>It is not the right answer either, so it may be a slip. Here is what your rule gives.</p>}
         <div className="split">
           <div>
             <p className="sum"><Maths>{topic.text(breaker.problem)}</Maths></p>
-            <p className="hint">What your rule gives</p>
-            <Working worked={breaker.theirs} />
+            {yours ? <p>{breaker.problem.topic === 'decimals' ? 'You said:' : 'You wrote'} {wrote}</p> : <Working worked={breaker.theirs} />}
           </div>
-          <div><Picture problem={breaker.problem} theirs={breaker.theirs.answer} right={breaker.right.answer} /></div>
+          <div><Picture problem={breaker.problem} theirs={drawn} right={breaker.right.answer} yours={yours} /></div>
         </div>
-        {!reply && (
+        {asking && (
           <div className="ask-row">
             <h2>Look at the picture. Can that be right?</h2>
-            <button className="button" onClick={() => setReply('no')}>No, it can't</button>
+            <button className="button plain" onClick={() => setReply('no')}>No, it can't</button>
             <button className="button plain" onClick={() => setReply('yes')}>Yes, I think so</button>
+            {kind !== 'shown' && <button className="link" onClick={() => setAttempt(null)}>Change my answer</button>}
           </div>
         )}
-        {reply && (
+        {!asking && (
           <div className="clash">
-            <h2 ref={outcome} tabIndex={-1}>{reply === 'no' ? 'You spotted it' : 'Look again'}</h2>
-            <p>{<Maths>{breaker.claim}</Maths>}</p>
-            <p><strong><Maths>{breaker.because}</Maths></strong> So the rule cannot be right, even though it feels right.</p>
+            <h2 ref={outcome} tabIndex={-1}>{kind === 'right' ? 'Why the old rule cannot be right' : reply === 'no' ? 'You spotted it' : 'Look again'}</h2>
+            <p><Maths>{attempt.claim}</Maths></p>
+            <p><strong><Maths>{attempt.because}</Maths></strong> {kind === 'other' && yours
+              ? <>Your rule gives <Maths>{topic.answerText(breaker.theirs.answer, breaker.problem)}</Maths> here, and that cannot be right either.</>
+              : 'So the rule cannot be right, even though it feels right.'}</p>
             <button className="button" onClick={() => setStage('method')}>Show me what works</button>
           </div>
         )}

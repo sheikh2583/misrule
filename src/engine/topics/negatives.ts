@@ -103,6 +103,7 @@ export const negatives: Topic<P> = {
   answerText: a => (a.kind === 'num' ? a.shown : ''),
   clash(p, theirs, right) {
     if (theirs.kind !== 'num' || right.kind !== 'num' || sameAnswer(theirs, right)) return { score: 0, claim: '', because: '' };
+    if (theirs.value.d !== 1) return { score: 0, claim: '', because: '' };
     const got = theirs.value.n, s = step(p);
     const wrongWay = Math.sign(got - p.a) !== Math.sign(s);
     if (!wrongWay) return { score: 0, claim: '', because: '' };

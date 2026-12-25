@@ -134,6 +134,16 @@ const hasLimits = (t: AnyTopic, id: RuleId) => t.pool.some((p: Problem) => keyFo
  */
 const limitsTested = (t: AnyTopic, id: RuleId, seen: Response[]) => !hasLimits(t, id) || seen.some(r => fitOf(t, id, r) === 'silent');
 
+/** Buttons rather than a typed answer, so someone can tap the same one every time without reading. */
+const hasButtons = (t: AnyTopic) => t.spread <= 3;
+const followed = (t: AnyTopic, id: RuleId, seen: Response[]) => new Set(seen.map(r => answerKey(r.answer)).filter((k, i) => k === keyFor(t, id, seen[i].problem)));
+
+/**
+ * Tapping one button over and over also fits some rules. A rule only counts as followed once it has led
+ * the student to at least two different buttons.
+ */
+const buttonsVaried = (t: AnyTopic, id: RuleId, seen: Response[]) => !hasButtons(t) || followed(t, id, seen).size >= 2;
+
 /** What can be said so far. `final` means there will be no more questions, as with a worksheet. */
 export function assess(t: AnyTopic, seen: Response[], opts: { final?: boolean } = {}): Verdict {
   const belief = posterior(t, seen);
@@ -143,11 +153,11 @@ export function assess(t: AnyTopic, seen: Response[], opts: { final?: boolean } 
   const wrong = seen.filter(r => answerKey(r.answer) !== keyFor(t, CORRECT, r.problem)).length;
   const explains = matches >= SETTINGS.minMatches && matches >= SETTINGS.minShare * wrong;
   const base = { matches, belief, leading };
-  if (top && top.p >= SETTINGS.sure && explains && (opts.final || (seen.length >= SETTINGS.minNaming && limitsTested(t, top.id, seen)))) return { ...base, kind: 'misrule', ruleId: top.id, done: true };
+  if (top && top.p >= SETTINGS.sure && explains && buttonsVaried(t, top.id, seen) && (opts.final || (seen.length >= SETTINGS.minNaming && limitsTested(t, top.id, seen)))) return { ...base, kind: 'misrule', ruleId: top.id, done: true };
   const last = opts.final || seen.length >= t.maxQuestions;
   if (seen.length >= SETTINGS.minQuestions || last) {
     const enough = seen.length >= SETTINGS.minQuestions && wrong <= (1 - SETTINGS.minRight) * seen.length;
-    if (belief[CORRECT] >= SETTINGS.sure && enough) return { ...base, kind: 'secure', done: true };
+    if (belief[CORRECT] >= SETTINGS.sure && enough && buttonsVaried(t, CORRECT, seen)) return { ...base, kind: 'secure', done: true };
     if (belief[UNKNOWN] >= SETTINGS.sure) return { ...base, kind: 'unclear', done: true };
   }
   return last ? { ...base, kind: 'unclear', done: true } : { ...base, kind: 'asking', done: false };
@@ -199,6 +209,12 @@ export function bestQuestions<P extends Problem>(t: Topic<P>, seen: Response<P>[
     else if (both.length) left = both;
     else if (v.matches < SETTINGS.minMatches && telling.length) left = telling;
     else if (newKind.length) left = newKind;
+    if (!buttonsVaried(t, top.id, seen)) {
+      // One button so far, so ask something where this rule leads to another one.
+      const used = followed(t, top.id, seen);
+      const another = (ps: P[]) => ps.filter(p => !used.has(keyFor(t, top.id, p) ?? ''));
+      left = [left, telling, quiet].map(another).find(ps => ps.length) ?? left;
+    }
   }
   const scored = left.map(p => ({ p, gain: informationGain(t, v.belief, p) }));
   const best = Math.max(...scored.map(s => s.gain));

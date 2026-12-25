@@ -1,5 +1,5 @@
 import { num, readNumber, sameAnswer } from '../answers';
-import { rat } from '../rational';
+import { int, rat } from '../rational';
 import type { Rule, SubtractionProblem as P, Topic, Worked } from '../types';
 
 type Style = 'correct' | 'smaller-from-larger' | 'no-payback' | 'stop-at-zero' | 'jump-over-zero' | 'zero-gives-digit' | 'zero-to-nine';
@@ -161,12 +161,13 @@ export const subtraction: Topic<P> = {
   answerText: a => (a.kind === 'num' ? a.shown : ''),
   clash(p, theirs, right) {
     if (theirs.kind !== 'num' || right.kind !== 'num' || sameAnswer(theirs, right)) return { score: 0, claim: '', because: '' };
+    if (theirs.value.d !== 1) return { score: 0, claim: '', because: '' };
     const got = theirs.value.n, want = right.value.n;
     if (got > p.top) return { score: 60 + (40 * (got - p.top)) / p.top, claim: `You started with ${p.top}, took ${p.bottom} away, and now you have ${got}. That is more than you started with.`, because: 'Taking something away can never leave you with more.' };
     if (got === p.top) return { score: 55, claim: `You took ${p.bottom} away and still have ${got}.`, because: 'Taking something away has to leave you with less.' };
     const lost = p.top - got;
     const score = (50 * Math.abs(got - want)) / p.top - p.bottom / p.top;
-    return { score, claim: `You took away ${p.bottom}, but going from ${p.top} to ${got} means ${lost} has gone.`, because: `Add back what you took: ${got} + ${p.bottom} = ${got + p.bottom}, not ${p.top}.` };
+    return { score, claim: `You took away ${p.bottom}, but going from ${p.top} to ${int(got)} means ${lost} has gone.`, because: `Add back what you took: ${int(got)} + ${p.bottom} = ${int(got + p.bottom)}, not ${p.top}.` };
   },
   spread: 20,
   maxQuestions: 8,

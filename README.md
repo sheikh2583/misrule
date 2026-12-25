@@ -17,7 +17,7 @@ It has **not been tested with real students yet**. The results below come from s
 ## What you can do with it
 
 - **Start.** Type a wrong answer and see which faulty rules produce it.
-- **Check.** Answer a few questions. If your answers fit a rule, see the evidence beside each answer, a contradiction, a method that works, and three new questions.
+- **Check.** Answer a few questions. If your answers fit a rule, see the evidence beside each answer, use that rule on a question where it cannot be true, then see a method that works and try three new questions.
 - **Play a part.** Pretend to hold a faulty rule and watch the app's belief change with every answer.
 - **Class.** Print a fixed worksheet, paste in a class's answers, and get groups by misrule with something to teach each group. There is a marking key for schools without a computer to hand.
 - **Evidence.** The evaluation, including where it fails, and the research behind each rule.
@@ -31,8 +31,8 @@ Every misrule is a small program that produces the answer *and the working* a st
 1. **Belief.** The app starts with some belief in each misrule, in the correct method, and in "something I do not know". Each answer updates all of them by Bayes' rule, allowing for a 10% chance of a slip.
 2. **Next question.** It asks the question expected to remove the most uncertainty.
 3. **Trying to be wrong.** Before naming a rule it moves to a kind of question it has not asked yet, and checks one the rule should get right.
-4. **Naming a rule.** It needs at least 90% belief, four questions, three wrong answers that match the rule, and a rule that explains at least three quarters of the wrong answers. Otherwise it says it cannot tell.
-5. **Contradiction.** It searches for the problem where that rule's answer is most plainly impossible and draws it.
+4. **Naming a rule.** It needs at least 90% belief, four questions, three wrong answers that match the rule, and a rule that explains at least three quarters of the wrong answers. When answers are given by tapping, the rule must also have led to two different buttons, so tapping one button over and over never earns a rule. Otherwise it says it cannot tell.
+5. **Contradiction.** It searches for the problem where that rule's answer is most plainly impossible. The student uses their own rule on it, and the app draws what they wrote.
 
 There is no AI model, account, server or tracking. Answers stay in the browser. After one full visit it also opens without a connection.
 
@@ -42,20 +42,20 @@ Each simulated student follows one of the app's own rules and sometimes makes a 
 
 | Simulated students who hold a misrule | Slip on 1 answer in 10 | Slip on 3 in 10 |
 |---|---|---|
-| Right rule named | 93.5% | 58.6% |
-| Said "I cannot tell" | 6.1% | 39.6% |
-| Wrong rule named | 0.1% | 0.9% |
+| Right rule named | 93.5% | 58.4% |
+| Said "I cannot tell" | 6.1% | 39.9% |
+| Wrong rule named | 0.1% | 0.8% |
 | Wrongly called secure | 0.3% | 1.0% |
-| Questions asked, on average | 4.7 | 6.1 |
+| Questions asked, on average | 4.7 | 6.2 |
 
 - **Choosing the question matters.** After three questions the best guess is right 96.1% of the time when the app chooses them, and 81.7% when they are drawn at random. After eight the gap is smaller: 99.7% and 94.9%.
-- **False alarms.** None of 1,000 simulated students who use the correct method and slip on 1 answer in 10 was given a misrule. At 3 slips in 10 it was 0.7%.
+- **False alarms.** None of 1,000 simulated students who use the correct method and slip on 1 answer in 10 was given a misrule. At 3 slips in 10 it was 0.8%.
 - **The printed worksheet is weaker** than the live check. It found the rule for 72.9% (negative numbers) to 93.2% (fractions) of students.
 
 Where it struggles:
 
-- **A rule the app has never met.** Each misrule was removed in turn, and students who hold it were tested. The app rightly said "I cannot tell" 73.5% of the time, but named a different rule 12.4% of the time and called the student secure 14.1% of the time. Wrong names were most common in decimals, where there are only three possible answers. Students who held one of the rules for negative numbers, or one of those for decimals, were called secure about 88% of the time.
-- **Students who waver.** When students used their misrule only 7 times in 10, it was found 69.8% of the time, and 12.4% were wrongly called secure. At 5 times in 10 it was found 34.8% of the time.
+- **A rule the app has never met.** Each misrule was removed in turn, and students who hold it were tested. The app rightly said "I cannot tell" 73.6% of the time, but named a different rule 12.3% of the time and called the student secure 14.1% of the time. Wrong names were most common in decimals, where there are only three possible answers. Students who held one of the rules for negative numbers, or one of those for decimals, were called secure about 88% of the time.
+- **Students who waver.** When students used their misrule only 7 times in 10, it was found 69.9% of the time, and 12.6% were wrongly called secure. At 5 times in 10 it was found 34.7% of the time.
 - **Students with no single rule.** Given a different wrong rule for every question, the app should name nothing. It named one for 8.1% (subtraction) to 31.3% (negative numbers) of them.
 
 Full tables: [docs/evaluation.md](docs/evaluation.md). They come from `npm run eval` with a fixed seed.

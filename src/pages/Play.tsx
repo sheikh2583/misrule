@@ -46,12 +46,16 @@ function Act({ topicId, role, onLeave }: { topicId: TopicId; role: RuleId; onLea
   });
 
   if (!question && !open) {
-    const hit = verdict.kind === 'misrule' ? verdict.ruleId === role : verdict.kind === 'secure' ? role === CORRECT : own;
+    const hit = verdict.kind === 'misrule' ? verdict.ruleId === role : verdict.kind === 'secure' && role === CORRECT;
+    // With an invented rule there is no right name to find, so say what happened and leave the judging to the player.
+    const heading = own
+      ? { misrule: 'It matched your rule to one it knows', secure: 'It thinks your method works', unclear: 'It admits it does not know', asking: '' }[verdict.kind]
+      : hit ? `Found in ${seen.length} questions` : 'It did not get this one';
     const named = verdict.kind === 'misrule' ? findRule(topic, verdict.ruleId!).name : verdict.kind === 'secure' ? 'the correct method' : null;
     return (
       <>
-        <StepHeading>{hit ? (own ? 'It admits it does not know' : `Found in ${seen.length} questions`) : 'It did not get this one'}</StepHeading>
-        {named ? <p>The app says: <mark>{named}</mark>. {own ? 'If that is not the rule you had in mind, your rule gave the same answers on these questions.' : `You were playing: ${findRule(topic, role).name.toLowerCase()}.`}</p>
+        <StepHeading>{heading}</StepHeading>
+        {named ? <p>The app says: <mark>{named}</mark>. {own ? (verdict.kind === 'misrule' ? 'If that is not the rule you had in mind, yours gave the same answers on most of these questions.' : 'If your rule is a faulty one, it still gave the right answer to nearly all of these questions.') : `You were playing: ${findRule(topic, role).name.toLowerCase()}.`}</p>
           : <p>Your answers did not match any rule closely enough, so it did not name one.</p>}
         <BeliefBars topic={topic} belief={belief} secret={role} />
         <div className="row">

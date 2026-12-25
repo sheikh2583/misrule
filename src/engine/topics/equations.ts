@@ -78,6 +78,9 @@ const pool: P[] = [
 
 export const lhs = (p: P, x: Rat) => add(mul(rat(p.a), x), rat(p.b));
 
+/** The left side with a value of x put in, worked out: "4 × 2 + 3 = 11". */
+export const putBack = (p: P, x: Rat) => `${p.a} × ${x.n < 0 ? `(${show(x)})` : show(x)} ${signed(p.b)} = ${show(lhs(p, x))}`;
+
 export const equations: Topic<P> = {
   id: 'equations',
   title: 'Solving equations',
@@ -99,7 +102,7 @@ export const equations: Topic<P> = {
     const more = cmp(got, c) > 0;
     return {
       score,
-      claim: `Put ${show(x)} back in: ${p.a} × ${x.n < 0 ? `(${show(x)})` : show(x)} ${signed(p.b)} = ${show(got)}. The equation says it should be ${p.c}.`,
+      claim: `Put ${show(x)} back in: ${putBack(p, x)}. The equation says it should be ${p.c}.`,
       because: `The left side comes to ${more ? 'more' : 'less'} than the right side, so the two sides do not balance and x cannot be ${show(x)}.`,
     };
   },

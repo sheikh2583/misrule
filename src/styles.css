@@ -150,6 +150,7 @@ blockquote.big { font-size: 34px; line-height: calc(var(--sq) * 2); margin: var(
 .picture { display: block; width: 100%; max-width: 560px; height: auto; background: #fff; }
 .tip { transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1); }
 .ask-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: var(--sq); }
+.ask-row .link { margin-left: 6px; }
 .ask-row h2 { margin: 0; flex-basis: 100%; }
 .clash h2 { margin-top: var(--sq); }
 
@@ -191,7 +192,8 @@ summary { cursor: pointer; color: var(--ink); min-height: 44px; padding: 8px 0; 
 .group h3 { display: flex; justify-content: space-between; gap: 20px; font-size: 20px; }
 .count { font-weight: 400; white-space: nowrap; }
 .names { font-weight: 700; color: var(--green); }
-.scroll { overflow-x: auto; margin-top: 14px; background: #fff; }
+/* Relative, so that hidden text for screen readers inside a wide table scrolls with it and cannot widen the page. */
+.scroll { position: relative; overflow-x: auto; margin-top: 14px; background: #fff; }
 table { border-collapse: collapse; background: #fff; }
 .grid th, .grid td { border: 1px solid #a9c8e2; padding: 5px 9px; text-align: center; white-space: nowrap; min-width: 46px; font-size: 16px; line-height: 24px; }
 .grid td { font-family: var(--hand); font-size: 19px; color: var(--ink); }

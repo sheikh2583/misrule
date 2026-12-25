@@ -19,4 +19,4 @@ export * from './random';
 export * from './students';
 export { answerKey, sameAnswer } from './answers';
 export { inSameUnit } from './topics/decimals';
-export { lhs } from './topics/equations';
+export { lhs, putBack } from './topics/equations';
