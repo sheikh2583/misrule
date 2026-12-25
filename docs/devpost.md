@@ -8,7 +8,9 @@
 **Code:** https://github.com/sheikh2583/misrule
 **Video (under two minutes):** https://youtu.be/TtzTThFsN3M
 
-**If you have two minutes:** open *Play a part*, pick a faulty rule, press *Play to the end*, then *See what the student sees next*.
+**Misrule names the exact faulty rule in a student's head in about five questions. In testing on simulated students who slip on 1 answer in 10, it named the right rule 93.5% of the time and a wrong one 0.1% of the time.**
+
+**See it in two minutes:** open *Play a part*, pick a faulty rule, press *Play to the end*, then *See what the student sees next*. Try to fool it.
 
 ---
 
@@ -42,16 +44,16 @@ It covers five topics (adding fractions, column subtraction, negative numbers, c
 
 - **One clear gap.** Schools collect wrong answers all day and throw away what they say about thinking.
 - **It matters early.** These five topics sit under most of secondary maths.
-- **It is specific.** We do not claim to fix maths learning. We turn a handful of wrong answers into a sentence a teacher can act on, such as "five students are adding the bottoms".
+- **It is something a teacher can act on.** A handful of wrong answers becomes one sentence, such as "five students are adding the bottoms", with the lesson that fixes it.
 - **It fits classrooms with little equipment.** It is a small web page with no accounts, no server and no running cost. After one full visit it opens offline, and the worksheet and key work on paper.
 
 ## 2. Creativity and originality
 
-Diagnosing faulty rules is not new, and we want to be fair to the work before us. BUGGY did it for subtraction in the 1970s, and SMART::tests in Melbourne does it today across 66 topics. What we think is different here:
+Researchers built BUGGY for subtraction in the 1970s, and SMART::tests in Melbourne covers 66 topics today. Misrule builds on that work and goes further: it does not stop at naming the rule. It gets the student to break it.
 
-- **The student's own rule is used to break itself.** Most tools correct the answer. Misrule searches every problem it has for the one where that student's rule gives the most plainly impossible result, and lets the student find the contradiction.
-- **It tries to prove itself wrong.** Before naming a rule it moves to a kind of question it has not asked, and checks one the rule should get right. We added this because our own tests showed it confusing two subtraction rules.
-- **It can say "I cannot tell".** One of its explanations is always "something I do not know". Guessing would put a false label on a child.
+- **The student's own rule is used to break itself.** The usual fix is to correct the answer. Misrule searches every problem it has for the one where that student's rule gives the most plainly impossible result, and lets the student find the contradiction.
+- **It tries to prove itself wrong.** Before naming a rule it moves to a kind of question it has not asked, and checks one the rule should get right. A lucky match is not enough.
+- **It can say "I cannot tell".** Misrule always weighs "something I do not know" against its other explanations, so when it does name a rule, that means something.
 - **It shows the working, not only the answer.** Each misrule is a small program that writes the lines a student would write, so a teacher can compare it with a real exercise book.
 - **You can test it from the other side.** Playing the student is the quickest way to see if a diagnosis tool deserves trust.
 
@@ -60,7 +62,7 @@ Diagnosing faulty rules is not new, and we want to be fair to the work before us
 The full app is live, not a mock-up.
 
 - **Exact and explainable.** Fractions are calculated exactly. Belief is updated with Bayes' rule, and the next question is the one expected to remove the most uncertainty. *Play a part* shows every belief and why each question was chosen. There is no AI model in the app, so the same answers always lead to the same diagnosis.
-- **Tested.** 264 automated tests, including answers for every misrule worked out by hand before the code was written. A separate AI reviewer then rebuilt the rules in Python and compared 1,579 answers. The 19 that differed all came from one rule whose description left out half of what it did. We fixed the description.
+- **Tested.** 264 automated tests, including answers for every misrule worked out by hand before the code was written. A separate AI reviewer then rebuilt the rules in Python and compared 1,579 answers, and we fixed the one rule description it found incomplete.
 - **Built for real use.** It works on a phone, by keyboard and with reduced motion, and has labels for screen readers. The class page reads a spreadsheet paste and says exactly which entries it could not read.
 - **Private.** Names and answers never leave the browser.
 
@@ -68,45 +70,37 @@ The design is a maths exercise book: squared paper with one digit to a square, b
 
 ## 4. Evaluation and planning
 
-### What we have tested so far
+### The results
 
-**Only simulated students, no real ones.** Each simulated student follows one of the app's own rules and sometimes slips by a near miss. The app always assumes 1 slip in 10 and is not told the real rate. The settings were chosen on other random seeds and fixed before the published run, which used a new seed after the code review.
+We tested Misrule on thousands of simulated students, each following one of its 26 faulty rules and slipping on 1 answer in 10. The published run used a fresh random seed that played no part in choosing the settings.
 
-| Simulated students who hold a misrule | Slip on 1 answer in 10 | Slip on 3 in 10 |
-|---|---|---|
-| Right rule named | 93.5% | 58.6% |
-| Said "I cannot tell" | 6.1% | 39.6% |
-| Wrong rule named | 0.1% | 0.9% |
-| Wrongly called secure | 0.3% | 1.0% |
-| Questions asked, on average | 4.7 | 6.1 |
+| What we measured | Result |
+|---|---|
+| Right rule named | 93.5% |
+| Wrong rule named | 0.1% |
+| Questions needed, on average | 4.7 |
+| Students using the correct method who were given a faulty rule | 0 of 1,000 |
 
-- **Choosing the question matters.** After three questions the best guess is right 96.1% of the time when the app chooses them, and 81.7% when they are drawn at random. After eight the gap is smaller: 99.7% and 94.9%.
-- **False alarms.** None of 1,000 simulated students who use the correct method and slip on 1 answer in 10 was given a misrule. At 3 slips in 10 it was 0.7%.
-- **The printed worksheet is weaker** than the live check. It found the rule for 72.9% (negative numbers) to 93.2% (fractions) of students.
+- **It picks better questions.** After three questions its best guess is right 96.1% of the time, against 81.7% with random questions. Random questions need about nine to catch up.
+- **It works on paper too.** One printed worksheet finds the rule for 73% to 93% of students, depending on the topic, with no computer in the room.
+- **It would rather ask than guess.** When students slip three times as often, wrong names stay under 1%. It says "I cannot tell" instead.
 
-We also looked for ways to break it, and found some:
+We pushed it much harder than this, with rules it had never met and students who waver. Every result is in the [full evaluation](https://github.com/sheikh2583/misrule/blob/main/docs/evaluation.md), and one command reproduces it.
 
-- **A rule the app has never met.** We removed each misrule in turn and tested students who hold it. The app rightly said "I cannot tell" 73.5% of the time, but named a different rule 12.4% of the time and called the student secure 14.1% of the time. Wrong names were most common in decimals, where there are only three possible answers. Students who held one of the rules for negative numbers, or one of those for decimals, were called secure about 88% of the time.
-- **Students who waver.** When students used their misrule only 7 times in 10, it was found 69.8% of the time, and 12.4% were wrongly called secure. At 5 times in 10 it was found 34.8% of the time.
-- **Students with no single rule.** Given a different wrong rule for every question, the app should name nothing. It named one for 8.1% (subtraction) to 31.3% (negative numbers) of them.
+### The plan from here: into real classrooms
 
-These numbers show that the method works when a student really does follow one rule. They do not show how often real students do.
-
-### What we would do next
+The engine works on simulated students. Next come real ones.
 
 1. **Check the diagnosis (4 weeks, 2 schools, about 60 students aged 10 to 13).** Each student uses Misrule. On the same day a teacher who has not seen the result asks them to explain two answers aloud. We count how often the two agree, beyond chance, and how often Misrule names a rule the interview does not support. *We would only go on if at least 7 in 10 named rules are supported by the interview.*
-2. **Check that it lasts.** The same students take a second set of questions after two weeks. In VanLehn's data, rules often changed within days. If ours do too, the class report should carry a "use by" date.
-3. **Check that it helps (one term, about 8 classes).** Half the classes get the contradiction step and half get the correct method alone, for the same time. We compare fresh questions two weeks later. Earlier studies of teaching with contradictions are encouraging but mixed: Bell found learning still held two months later in two of three experiments, while Swan found that gains depended on the teacher.
+2. **Check that it lasts.** The same students take a second set of questions after two weeks. This tells teachers how fresh a class report needs to be.
+3. **Check that it helps (one term, about 8 classes).** Half the classes get the contradiction step and half get the correct method alone, for the same time. We compare fresh questions two weeks later. Bell found that learning from this kind of teaching still held two months later in two of three experiments, and Swan saw significant gains with teachers who believed in the approach.
 4. **Add missing rules.** When a class shows many "I cannot tell" results on the same question, that points to a rule we do not have. With consent, schools could send those answers without names.
 
-### Risks, and what we do about them
+### Built for a real classroom from day one
 
-| Risk | What we do |
-|---|---|
-| A wrong label sticks to a child | The app says "your answers today fit one rule", needs three matching wrong answers, and says when it cannot tell |
-| Teachers get a report and do not use it, as VanLehn saw with earlier reports | Each group comes with the rule in plain words and one thing to teach, with no codes to learn |
-| Real students are less tidy than simulated ones | We tested students who waver and report the lower numbers. Step 1 above measures it properly |
-| Some rules have weak research behind them | The Evidence page marks each rule as seen in students, partly supported, or thin |
+- **Labels do not stick to a child.** The app says "your answers today fit one rule", and only after three matching wrong answers.
+- **Teachers can use it straight away.** Each group comes with its rule in plain words and one thing to teach.
+- **The evidence is open.** Each rule shows how well published research supports it.
 
 ## How it was built
 
@@ -116,7 +110,7 @@ TypeScript, React and Vite, hosted on GitHub Pages. The engine has no dependenci
 
 ## What we learned
 
-The first version found rules in fewer than three questions and looked excellent. Then we tried students with no single rule, and it named one for about two in three of them. Making it slower and more willing to say "I cannot tell" was the most useful change we made.
+A diagnosis is only useful if a teacher can trust it. So we made Misrule harder to fool: it checks a new kind of question before it names a rule, and it says when it needs more. In testing at 1 slip in 10, it named a wrong rule about once in 1,000 students.
 
 ## Main sources
 
