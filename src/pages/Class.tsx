@@ -95,7 +95,7 @@ export function ClassPage() {
       </div>
       <div className="print print-key" aria-hidden="true">
         <h1>{topic.title}: marking key</h1>
-        <p>Look along a student's wrong answers for the column they match. Three or more matches is good evidence. One is not.</p>
+        <p>Look along a student's wrong answers for the column they match. Three or more matches is good evidence. One is not.{topicId === 'fractions' && ' Equal fractions count as the same answer, so 2/3 matches 4/6.'}</p>
         <Key topic={topic} sheet={sheet} rules={rules} />
       </div>
     </>

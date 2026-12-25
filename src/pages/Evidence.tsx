@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import data from '../data/evaluation.json';
 import { RULE_SOURCES, SOURCES, type Strength } from '../data/sources';
+import { useNarrow } from '../ui/useNarrow';
 import { ALL_TOPICS, findRule, getTopic, type TopicId } from '../engine';
 
 const BLUE = '#2a56c6', GREEN = '#0f8a5f', RED = '#c2182b', AMBER = '#e0a100';
@@ -106,7 +107,8 @@ function Numbers({ caption, head, rows }: { caption?: string; head: string[]; ro
 function Curve() {
   const [at, setAt] = useState<number | null>(null);
   const rows = data.curve;
-  const W = 640, H = 300, L = 52, R = 104, T = 16, B = 46, lo = 0.5;
+  const narrow = useNarrow();
+  const W = narrow ? 370 : 640, H = narrow ? 270 : 300, L = narrow ? 46 : 52, R = narrow ? 14 : 104, T = 16, B = 46, lo = 0.5;
   const x = (i: number) => L + (i / (rows.length - 1)) * (W - L - R);
   const y = (v: number) => T + ((1 - v) / (1 - lo)) * (H - T - B);
   const path = (k: 'adaptive' | 'random') => rows.map((r, i) => `${i ? 'L' : 'M'}${x(i)} ${y(r[k])}`).join('');
@@ -130,10 +132,9 @@ function Curve() {
             <g key={k}><path d={path(k)} fill="none" stroke={c} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
               {(at === null ? [2] : [at]).map(i => <circle key={i} cx={x(i)} cy={y(rows[i][k])} r={5.5} fill={c} stroke="#fff" strokeWidth={2} />)}</g>
           ))}
-          <text x={W - R + 10} y={y(last.adaptive) + 3}>App {pc(last.adaptive)}</text>
-          <text x={W - R + 10} y={y(last.random) + 14}>Random {Math.round(last.random * 100)}%</text>
+          {!narrow && <><text x={W - R + 10} y={y(last.adaptive) + 3}>App {pc(last.adaptive)}</text><text x={W - R + 10} y={y(last.random) + 14}>Random {pc(last.random)}</text></>}
         </svg>
-        {at !== null && <div className="tooltip" style={{ left: `${Math.min(80, Math.max(20, (x(at) / W) * 100))}%`, bottom: '26%' }}><strong>After {rows[at].questions} {rows[at].questions === 1 ? 'question' : 'questions'}</strong><br />App picks: {pc(rows[at].adaptive)}<br />Random: {pc(rows[at].random)}</div>}
+        {at !== null && <div className="tooltip" style={{ left: `${Math.min(70, Math.max(30, (x(at) / W) * 100))}%`, bottom: '26%' }}><strong>After {rows[at].questions} {rows[at].questions === 1 ? 'question' : 'questions'}</strong><br />App picks: {pc(rows[at].adaptive)}<br />Random: {pc(rows[at].random)}</div>}
       </figure>
       <details><summary>These numbers as a table</summary><Numbers head={['Questions', 'App picks', 'Random']} rows={rows.map(r => [String(r.questions), pc(r.adaptive), pc(r.random)])} /></details>
     </>

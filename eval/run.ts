@@ -206,6 +206,8 @@ ${N} students per rule, per slip rate, per way of choosing questions.
 
 ${table(['Slip rate', 'Found (adaptive)', 'Questions', 'Found (random)', 'Questions', 'Wrong rule named (adaptive)', 'Said it did not know (adaptive)', 'Missed, called secure (adaptive)'], result.bySlip.map(r => [pc(r.slip), pc(r.adaptive.right), r.adaptive.questions, pc(r.random.right), r.random.questions, pc(r.adaptive.wrongRule), pc(r.adaptive.unclear), pc(r.adaptive.secure)]))}
 
+Random choice stops by the same rules as adaptive choice, including the need for one question the rule gets right. Those rules were designed with adaptive choice in mind, so part of the gap in this table comes from random questions taking longer to meet them. The fixed-length table further down has no stopping rules and is the fairer comparison.
+
 ## By topic, at a ${pc(TYPICAL)} slip rate
 
 ${table(['Topic', 'Found (adaptive)', 'Questions', 'Found (random)', 'Questions', 'Wrong rule named (adaptive)'], result.byTopic.map(r => [r.topic, pc(r.adaptive.right), r.adaptive.questions, pc(r.random.right), r.random.questions, pc(r.adaptive.wrongRule)]))}

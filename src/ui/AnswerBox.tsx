@@ -38,6 +38,7 @@ export function AnswerBox({ topic, problem, onAnswer, submit, start = '', focus 
   };
   const flip = () => { change(/^[-−]/.test(value) ? value.slice(1) : `−${value}`, bottom); main.current?.focus(); };
   const enter = (e: React.KeyboardEvent) => { if (e.key === 'Enter' && submit) { e.preventDefault(); send(); } };
+  const asked = problem.topic === 'subtraction' ? `${problem.top} take away ${problem.bottom}` : topic.text(problem);
   const described = error ? `${id}-e` : undefined;
 
   if (problem.topic === 'decimals') {
@@ -66,7 +67,7 @@ export function AnswerBox({ topic, problem, onAnswer, submit, start = '', focus 
         <div className="sum">
           <Maths>{`${topic.text(problem)} =`}</Maths>
           <span className="frac-input">
-            <input ref={main} className="write" aria-label="Top number of your answer" aria-invalid={!!error} aria-describedby={described} inputMode="numeric" autoComplete="off" maxLength={4} value={value}
+            <input ref={main} className="write" aria-label={`${asked} equals. Top number of your answer`} aria-invalid={!!error} aria-describedby={described} inputMode="numeric" autoComplete="off" maxLength={4} value={value}
               onChange={e => {
                 const v = e.target.value;
                 if (v.includes('/')) { change(v.split('/')[0], v.split('/')[1] || bottom); lower.current?.focus(); } else change(v.replace(/\D/g, ''), bottom);
@@ -82,14 +83,14 @@ export function AnswerBox({ topic, problem, onAnswer, submit, start = '', focus 
           <p className="sr">{problem.top} take away {problem.bottom}</p>
           <div aria-hidden="true" className="col-row"><i />{String(problem.top).split('').map((d, i) => <b key={i}>{d}</b>)}</div>
           <div aria-hidden="true" className="col-row"><i>−</i>{String(problem.bottom).padStart(String(problem.top).length, ' ').split('').map((d, i) => <b key={i}>{d}</b>)}</div>
-          <div className="col-answer">{field('Your answer')}</div>
+          <div className="col-answer">{field(`${asked}. Your answer`)}</div>
         </div>
       )}
-      {problem.topic === 'negatives' && <div className="sum"><span>{topic.text(problem)} =</span>{field('Your answer')}{sign}</div>}
+      {problem.topic === 'negatives' && <div className="sum"><span>{topic.text(problem)} =</span>{field(`${asked}. Your answer`)}{sign}</div>}
       {problem.topic === 'equations' && (
         <>
           <div className="sum"><span>{topic.text(problem)}</span></div>
-          <div className="sum"><span>x =</span>{field('Value of x', 'text')}{sign}</div>
+          <div className="sum"><span>x =</span>{field(`${asked}. Value of x`, 'text')}{sign}</div>
         </>
       )}
       {error && <p className="error" id={`${id}-e`} role="alert">{error}</p>}
