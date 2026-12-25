@@ -54,7 +54,7 @@ Each simulated student follows one of the app's own rules and sometimes makes a 
 
 Where it struggles:
 
-- **A rule the app has never met.** Each misrule was removed in turn, and students who hold it were tested. The app rightly said "I cannot tell" 73.5% of the time, but named a different rule 12.4% of the time and called the student secure 14.1% of the time. The worst cases are in decimals, where there are only three possible answers.
+- **A rule the app has never met.** Each misrule was removed in turn, and students who hold it were tested. The app rightly said "I cannot tell" 73.5% of the time, but named a different rule 12.4% of the time and called the student secure 14.1% of the time. Wrong names were most common in decimals, where there are only three possible answers. Students who held one of the rules for negative numbers, or one of those for decimals, were called secure about 88% of the time.
 - **Students who waver.** When students used their misrule only 7 times in 10, it was found 69.8% of the time, and 12.4% were wrongly called secure. At 5 times in 10 it was found 34.8% of the time.
 - **Students with no single rule.** Given a different wrong rule for every question, the app should name nothing. It named one for 8.1% (subtraction) to 31.3% (negative numbers) of them.
 

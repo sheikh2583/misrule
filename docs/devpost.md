@@ -6,6 +6,7 @@
 
 **Try it:** https://sheikh2583.github.io/misrule/
 **Code:** https://github.com/sheikh2583/misrule
+**Video (under two minutes):** https://youtu.be/TtzTThFsN3M
 
 **If you have two minutes:** open *Play a part*, pick a faulty rule, press *Play to the end*, then *See what the student sees next*.
 
@@ -85,7 +86,7 @@ The design is a maths exercise book: squared paper with one digit to a square, b
 
 We also looked for ways to break it, and found some:
 
-- **A rule the app has never met.** We removed each misrule in turn and tested students who hold it. The app rightly said "I cannot tell" 73.5% of the time, but named a different rule 12.4% of the time and called the student secure 14.1% of the time. The worst cases are in decimals, where there are only three possible answers.
+- **A rule the app has never met.** We removed each misrule in turn and tested students who hold it. The app rightly said "I cannot tell" 73.5% of the time, but named a different rule 12.4% of the time and called the student secure 14.1% of the time. Wrong names were most common in decimals, where there are only three possible answers. Students who held one of the rules for negative numbers, or one of those for decimals, were called secure about 88% of the time.
 - **Students who waver.** When students used their misrule only 7 times in 10, it was found 69.8% of the time, and 12.4% were wrongly called secure. At 5 times in 10 it was found 34.8% of the time.
 - **Students with no single rule.** Given a different wrong rule for every question, the app should name nothing. It named one for 8.1% (subtraction) to 31.3% (negative numbers) of them.
 
@@ -95,7 +96,7 @@ These numbers show that the method works when a student really does follow one r
 
 1. **Check the diagnosis (4 weeks, 2 schools, about 60 students aged 10 to 13).** Each student uses Misrule. On the same day a teacher who has not seen the result asks them to explain two answers aloud. We count how often the two agree, beyond chance, and how often Misrule names a rule the interview does not support. *We would only go on if at least 7 in 10 named rules are supported by the interview.*
 2. **Check that it lasts.** The same students take a second set of questions after two weeks. In VanLehn's data, rules often changed within days. If ours do too, the class report should carry a "use by" date.
-3. **Check that it helps (one term, about 8 classes).** Half the classes get the contradiction step and half get the correct method alone, for the same time. We compare fresh questions two weeks later. Earlier studies of teaching with contradictions are encouraging but mixed: Bell found gains that lasted about two months, while Swan found they depended on the teacher.
+3. **Check that it helps (one term, about 8 classes).** Half the classes get the contradiction step and half get the correct method alone, for the same time. We compare fresh questions two weeks later. Earlier studies of teaching with contradictions are encouraging but mixed: Bell found learning still held two months later in two of three experiments, while Swan found that gains depended on the teacher.
 4. **Add missing rules.** When a class shows many "I cannot tell" results on the same question, that points to a rule we do not have. With consent, schools could send those answers without names.
 
 ### Risks, and what we do about them
