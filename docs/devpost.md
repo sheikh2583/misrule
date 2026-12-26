@@ -4,8 +4,8 @@
 
 **Theme:** Understand and Diagnose
 
-**Try it:** https://sheikh2583.github.io/misrule/
-**Code:** https://github.com/sheikh2583/misrule
+**Try it:** https://sheikh2583.github.io/misrule-constructed-2026/
+**Code:** https://github.com/sheikh2583/misrule-constructed-2026
 **Video (under two minutes):** https://youtu.be/0iGf7Gf1nKc
 
 **Misrule works out which faulty rule a student's answers follow, usually in about five questions, then lets the student see why that rule cannot be true.** On simulated students using one of its 26 rules and slipping on 1 answer in 10, it named the right rule 93.5% of the time and a wrong one 0.1% of the time.
@@ -52,7 +52,7 @@ We tested Misrule on thousands of simulated students, each following one of its 
 - **96.1%** of its best guesses were right after three questions, against 81.7% when questions were picked at random.
 - **73% to 93%** of students were diagnosed from one printed worksheet, depending on the topic.
 
-[The full evaluation](https://github.com/sheikh2583/misrule/blob/main/docs/evaluation.md) also covers heavier slipping, students who waver between methods and rules the app has never seen. One command reproduces it.
+[The full evaluation](https://github.com/sheikh2583/misrule-constructed-2026/blob/main/docs/evaluation.md) also covers heavier slipping, students who waver between methods and rules the app has never seen. One command reproduces it.
 
 ## How it was built
 

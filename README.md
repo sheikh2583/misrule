@@ -2,7 +2,7 @@
 
 **Find the rule behind a wrong maths answer.**
 
-Live app: https://sheikh2583.github.io/misrule/
+Live app: https://sheikh2583.github.io/misrule-constructed-2026/
 
 A student who writes 1/2 + 1/3 = 2/5 has not guessed. They added the tops and added the bottoms. That is a faulty rule, a *misrule*, and marking the answer wrong does not tell anyone it is there.
 
